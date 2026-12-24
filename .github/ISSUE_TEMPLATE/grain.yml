@@ -11,7 +11,7 @@ body:
     id: code
     attributes:
       label: Share code
-      description: The full SS1 string from Synthesist or Cymatist. Name, notes and author travel inside it.
+      description: The full SS1 string from Synthesist or Cymatist, or the code copied from a find in Ferro.
       placeholder: "SS1:..."
       render: text
     validations:
@@ -23,8 +23,19 @@ body:
       options:
         - Cymatist
         - Synthesist
+        - Ferro
     validations:
       required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: For a Ferro find, 40 characters at most. An SS1 code brings its own name.
+  - type: input
+    id: by
+    attributes:
+      label: Found by
+      description: For a Ferro find, your call sign, 32 characters at most. An SS1 code brings its own.
   - type: textarea
     id: images
     attributes:

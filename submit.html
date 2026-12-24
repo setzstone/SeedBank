@@ -15,13 +15,15 @@
   h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
   .lede { font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 22px; max-width: 52ch; }
   label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); margin: 18px 0 8px; }
-  textarea, select { width: 100%; font: inherit; font-size: 12px; color: var(--ink); background: rgba(255,255,255,.04);
+  textarea, select, input { width: 100%; font: inherit; font-size: 12px; color: var(--ink); background: rgba(255,255,255,.04);
     border: 1px solid rgba(var(--accent-rgb), .25); border-radius: 3px; padding: 10px 12px; }
   textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
-  textarea:focus, select:focus { outline: none; border-color: rgba(var(--accent-rgb), .7); }
+  textarea:focus, select:focus, input:focus { outline: none; border-color: rgba(var(--accent-rgb), .7); }
   .preview { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(var(--accent-rgb), .18); border-radius: 3px; background: rgba(255,255,255,.02); display: none; }
   .preview.on { display: block; } .preview .id { font-size: 12px; color: rgb(var(--accent-rgb)); letter-spacing: .06em; }
-  .preview h2 { margin: 2px 0 2px; font-size: 20px; font-weight: 500; } .preview .by { font-size: 12px; color: var(--ink-dim); margin-bottom: 12px; }
+  .preview h2 { margin: 2px 0 2px; font-size: 20px; font-weight: 500; overflow-wrap: anywhere; } .preview .by { font-size: 12px; color: var(--ink-dim); margin-bottom: 12px; overflow-wrap: anywhere; }
+  select:disabled { opacity: 1; }
+  [hidden] { display: none !important; }
   .coords { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; font-size: 12px; margin: 0; }
   .coords div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
   .coords dt { color: var(--ink-dim); } .coords dd { margin: 0; font-variant-numeric: tabular-nums; }
@@ -40,11 +42,18 @@
   <p class="lede">Found something worth going back to? Paste its share code. If it reads, you'll see it below, and the next step takes you to a form where you attach screenshots.</p>
 
   <label for="code">Share code</label>
-  <textarea id="code" placeholder="SS1:..." spellcheck="false" autocapitalize="off"></textarea>
+  <textarea id="code" placeholder="SS1:... or a code from Ferro" spellcheck="false" autocapitalize="off"></textarea>
   <div class="err" id="err"></div>
 
   <label for="src">Found in</label>
   <select id="src"><option>Cymatist</option><option>Synthesist</option></select>
+
+  <div id="words" hidden>
+    <label for="name">Name</label>
+    <input id="name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+    <label for="by">Call sign</label>
+    <input id="by" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
 
   <div class="preview" id="preview">
     <div class="id" id="pv-id"></div>
@@ -61,6 +70,7 @@
     <li>Add a YouTube link if you have one, then submit. A maintainer approves it and it appears on the site.</li>
   </ol>
 </main>
+<script src="./ferro.js"></script>
 <script>
 const REPO = 'setzstone/SeedBank';
 const COORD = ['freeEnergy', 'resolution', 'inversion', 'halfLife', 'scaleDepth', 'coherence', 'equilibrium', 'temperature', 'viscosity', 'mass'];
@@ -82,29 +92,56 @@ async function decode(code) {
 }
 const $ = id => document.getElementById(id);
 let current = null;
+const esc = v => String(v).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+const rows = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+function ferroSide(on) {   // a Ferro code carries no words, so the page asks for the name and the call sign; an SS1 code brings both
+  const src = $('src');   // Ferro is in the list only while a Ferro code is in the box: the code itself says where it is from
+  $('words').hidden = !on; src.disabled = on;
+  if (on && src.options.length < 3) src.add(new Option('Ferro'));
+  if (!on && src.options.length > 2) src.remove(2);
+  if (on) src.value = 'Ferro';
+}
+function show(id, name, by, list) {
+  $('pv-id').textContent = id; $('pv-name').textContent = name; $('pv-by').textContent = by; $('pv-coords').innerHTML = rows(list);
+  $('preview').classList.add('on');
+}
+function words() {   // the preview and the link follow the name and call sign as they are typed
+  if (!current || !current.ferro) return;
+  const name = $('name').value.trim(), by = $('by').value.trim();
+  show(current.ferro.id, name || 'Untitled', by ? 'found by ' + by : 'no call sign: your GitHub name will be used', FerroCode.facts(current.ferro));
+  if (name) $('go').removeAttribute('aria-disabled'); else $('go').setAttribute('aria-disabled', 'true');
+  link();
+}
 async function check() {
   const raw = $('code').value, m = raw.match(/SS1:[A-Za-z0-9_-]+/);
   $('preview').classList.remove('on'); $('err').classList.remove('on'); $('go').setAttribute('aria-disabled', 'true'); current = null;
-  if (!m) { if (raw.trim()) { $('err').textContent = 'That doesn\'t look like a share code. It should start with SS1:'; $('err').classList.add('on'); } return; }
+  const say = msg => { $('err').textContent = msg; $('err').classList.add('on'); };
+  if (!m) {
+    const f = FerroCode.read(raw);
+    ferroSide(f.ok);
+    if (f.ok) { current = { code: f.code, ferro: f }; words(); }
+    else if (raw.trim()) say(/^no Ferro code/.test(f.error) ? 'That doesn\'t look like a share code. It starts with SS1:, or it is the code copied from a find in Ferro.' : 'Couldn\'t read that code (' + f.error + ').');
+    return;
+  }
+  ferroSide(false);
   try {
     const pl = await decode(m[0]); const p = pl.p || {};
     const missing = COORD.filter(k => !Number.isFinite(p[k]));
     if (missing.length) throw new Error('missing ' + missing.join(', '));
     current = { code: m[0], pl };
-    $('pv-id').textContent = coordHash({ ...p, ...(pl.v || {}) });
-    $('pv-name').textContent = pl.n || 'Untitled';
-    $('pv-by').textContent = pl.a ? 'found by ' + pl.a : 'no author in the code — your GitHub name will be used';
-    $('pv-coords').innerHTML = COORD.map(k => `<div><dt>${LABEL[k] || k}</dt><dd>${fmt(p[k])}</dd></div>`).join('');
-    $('preview').classList.add('on'); $('go').removeAttribute('aria-disabled'); link();
-  } catch (e) { $('err').textContent = 'Couldn\'t read that code (' + e.message + ').'; $('err').classList.add('on'); }
+    show(coordHash({ ...p, ...(pl.v || {}) }), pl.n || 'Untitled', pl.a ? 'found by ' + pl.a : 'no author in the code — your GitHub name will be used', COORD.map(k => [LABEL[k] || k, fmt(p[k])]));
+    $('go').removeAttribute('aria-disabled'); link();
+  } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
 }
 function link() {
   if (!current) return;
-  const q = new URLSearchParams({ template: 'grain.yml', title: 'Grain: ' + (current.pl.n || 'untitled'), code: current.code, source: $('src').value });
+  const f = current.ferro, name = f ? $('name').value.trim() : (current.pl.n || ''), by = f ? $('by').value.trim() : (current.pl.a || '');
+  const q = new URLSearchParams({ template: 'grain.yml', title: 'Grain: ' + (name || 'untitled'), code: current.code, source: $('src').value, name, by });
   $('go').href = `https://github.com/${REPO}/issues/new?${q}`;
 }
 let t; $('code').addEventListener('input', () => { clearTimeout(t); t = setTimeout(check, 250); });
 $('src').addEventListener('change', link);
+$('name').addEventListener('input', words); $('by').addEventListener('input', words);
 const pre = new URLSearchParams(location.search).get('code'); if (pre) { $('code').value = pre; check(); }
 </script>
 </body>

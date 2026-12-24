@@ -5,6 +5,10 @@ on:
 permissions:
   contents: write
   issues: write
+# One at a time: two grains approved together would both write grains.json.
+concurrency:
+  group: ingest
+  cancel-in-progress: false
 jobs:
   ingest:
     if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'grain')
@@ -26,7 +30,7 @@ jobs:
         run: |
           git config user.name "seedbank-bot"
           git config user.email "seedbank-bot@users.noreply.github.com"
-          git add -A
+          git add grains.json img
           git diff --cached --quiet || git commit -m "grain: $(cat .ingest-slug) (#$ISSUE_NUMBER)"
           git push
         env:

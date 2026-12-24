@@ -55,9 +55,9 @@
   .grain.open .cap { padding-bottom: 14px; }
   .cap .id { font-size: 12px; color: rgb(var(--accent-rgb)); letter-spacing: .06em; }
   .cap h2 { margin: 0; font-size: clamp(26px, 7vw, 44px); font-weight: 500; line-height: 1.05; letter-spacing: -.01em;
-    transition: font-size .42s; }
+    transition: font-size .42s; overflow-wrap: anywhere; }
   .grain.open .cap h2 { font-size: clamp(20px, 5vw, 28px); }
-  .cap .by { font-size: 13px; color: var(--ink-dim); }
+  .cap .by { font-size: 13px; color: var(--ink-dim); overflow-wrap: anywhere; }
   .grip { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; width: 56px; height: 24px; padding: 10px 0;
     background: none; border: 0; cursor: pointer; transition: opacity .3s; }
   .grip::before { content: ""; display: block; height: 4px; border-radius: 2px; background: rgba(var(--accent-rgb), .8); box-shadow: 0 0 10px rgba(var(--accent-rgb), .35); }
@@ -66,7 +66,7 @@
     mask-image: linear-gradient(to bottom, transparent 0, #000 22px); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
     opacity: 0; transition: opacity .3s .1s; }
   .grain.open .detail { opacity: 1; }
-  .detail p { font-size: 13px; line-height: 1.55; max-width: 60ch; margin: 0 0 14px; }
+  .detail p { font-size: 13px; line-height: 1.55; max-width: 60ch; margin: 0 0 14px; white-space: pre-line; overflow-wrap: anywhere; }
   .detail .code { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 0 0 14px; }
   .detail pre { margin: 0; font: inherit; font-size: 11px; line-height: 1.4; color: var(--ink-dim); background: rgba(255,255,255,.04);
     border: 1px solid rgba(var(--accent-rgb), .18); border-radius: 3px; padding: 8px 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -160,32 +160,33 @@
   @media (hover: hover) and (pointer: fine) { .arrow { display: grid; } body:hover .arrow { opacity: .75; } .arrow:hover { opacity: 1; background: rgba(var(--accent-rgb), .12); }
     body.panel-open .arrow, body.panel-open:hover .arrow { opacity: 1; background: #0b0908; } body.panel-open .arrow:hover { background: #1a120a; } }
 </style>
-  <script type="module" crossorigin>(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const o of document.querySelectorAll('link[rel="modulepreload"]'))r(o);new MutationObserver(o=>{for(const n of o)if(n.type==="childList")for(const f of n.addedNodes)f.tagName==="LINK"&&f.rel==="modulepreload"&&r(f)}).observe(document,{childList:!0,subtree:!0});function s(o){const n={};return o.integrity&&(n.integrity=o.integrity),o.referrerPolicy&&(n.referrerPolicy=o.referrerPolicy),o.crossOrigin==="use-credentials"?n.credentials="include":o.crossOrigin==="anonymous"?n.credentials="omit":n.credentials="same-origin",n}function r(o){if(o.ep)return;o.ep=!0;const n=s(o);fetch(o.href,n)}})();const N=await fetch("./grains.json",{cache:"no-cache"}).then(t=>t.json()).catch(()=>({})),p=Object.values(N).sort((t,e)=>(e.date||"").localeCompare(t.date||"")),a=document.getElementById("deck"),rt=document.getElementById("pos"),Y=matchMedia("(prefers-reduced-motion: reduce)").matches,G=["freeEnergy","resolution","inversion","halfLife","scaleDepth","coherence","equilibrium","temperature","viscosity","mass"],ot={freeEnergy:"free energy",halfLife:"half-life",scaleDepth:"scale depth"},j='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',at='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',K=t=>typeof t=="number"?Number.isInteger(t)?t.toLocaleString():+t.toFixed(3):String(t),it=t=>{const e=String(t||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return e?e[1]:null};function lt(t){const e=(t.images||[]).map(o=>`<button type="button" class="pic" data-src="${o}"><img src="${o}" alt="" loading="lazy"></button>`).join(""),s=it(t.video),r=s?`<button type="button" class="yt" data-id="${s}"><img src="https://i.ytimg.com/vi/${s}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="lbl">video</span></button>`:"";return e||r?`<h4>Media</h4><div class="media">${r}${e}</div>`:""}p.length||(a.innerHTML='<div class="empty">No grains planted yet.</div>');p.forEach((t,e)=>{const s=document.createElement("section");s.className="grain",s.dataset.i=e,s.innerHTML=`
+  <script src="./ferro.js"></script>
+  <script type="module" crossorigin>(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const o of document.querySelectorAll('link[rel="modulepreload"]'))r(o);new MutationObserver(o=>{for(const n of o)if(n.type==="childList")for(const f of n.addedNodes)f.tagName==="LINK"&&f.rel==="modulepreload"&&r(f)}).observe(document,{childList:!0,subtree:!0});function s(o){const n={};return o.integrity&&(n.integrity=o.integrity),o.referrerPolicy&&(n.referrerPolicy=o.referrerPolicy),o.crossOrigin==="use-credentials"?n.credentials="include":o.crossOrigin==="anonymous"?n.credentials="omit":n.credentials="same-origin",n}function r(o){if(o.ep)return;o.ep=!0;const n=s(o);fetch(o.href,n)}})();const N=await fetch("./grains.json",{cache:"no-cache"}).then(t=>t.json()).catch(()=>({})),p=Object.values(N).sort((t,e)=>(e.date||"").localeCompare(t.date||"")),a=document.getElementById("deck"),rt=document.getElementById("pos"),Y=matchMedia("(prefers-reduced-motion: reduce)").matches,G=["freeEnergy","resolution","inversion","halfLife","scaleDepth","coherence","equilibrium","temperature","viscosity","mass"],ot={freeEnergy:"free energy",halfLife:"half-life",scaleDepth:"scale depth"},j='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',at='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',K=t=>typeof t=="number"?Number.isInteger(t)?t.toLocaleString():+t.toFixed(3):String(t),esc=t=>String(t??"").replace(/[&<>"']/g,e=>"&#"+e.charCodeAt(0)+";"),fer=t=>t.source==="Ferro"&&!!t.dials&&!!globalThis.FerroCode,frow=t=>t.map(([e,s])=>`<div><dt>${esc(e)}</dt><dd>${esc(s)}</dd></div>`).join(""),it=t=>{const e=String(t||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return e?e[1]:null};function lt(t){const e=(t.images||[]).map(o=>`<button type="button" class="pic" data-src="${esc(o)}"><img src="${esc(o)}" alt="" loading="lazy"></button>`).join(""),s=it(t.video),r=s?`<button type="button" class="yt" data-id="${s}"><img src="https://i.ytimg.com/vi/${s}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="lbl">video</span></button>`:"";return e||r?`<h4>Media</h4><div class="media">${r}${e}</div>`:""}p.length||(a.innerHTML='<div class="empty">No grains planted yet.</div>');p.forEach((t,e)=>{const s=document.createElement("section");s.className="grain",s.dataset.i=e,s.innerHTML=`
     <div class="hero"><div class="in">
-      <img class="thumb" src="${t.thumb}" alt="" aria-hidden="true">
-      <img class="full" alt="${t.name}" loading="${e===0?"eager":"lazy"}">
+      <img class="thumb" src="${esc(t.thumb)}" alt="" aria-hidden="true">
+      <img class="full" alt="${esc(t.name)}" loading="${e===0?"eager":"lazy"}">
       <img class="full" alt="" aria-hidden="true">
     </div></div>
     <div class="shade"></div>
     <button class="grip" type="button" aria-label="Open details"></button>
     <div class="panel">
       <div class="cap" role="button" tabindex="0" aria-expanded="false">
-        <div class="id">${t.coordId}</div>
-        <h2>${t.name}</h2>
-        <div class="by">found by ${t.authorName||"unknown"}${t.source?" in "+t.source:""}</div>
+        <div class="id">${esc(t.coordId)}</div>
+        <h2>${esc(t.name)}</h2>
+        <div class="by">found by ${esc(t.authorName||"unknown")}${t.source?" in "+esc(t.source):""}</div>
       </div>
       <div class="detail">
         <div class="col media-col">${lt(t)}</div>
         <div class="col info-col">
-        ${t.notes?`<p>${t.notes}</p>`:""}
-        <div class="code"><pre>${t.code}</pre><button type="button" class="copy">${j}Copy code</button></div>
-        <div class="note">${t.source==="Synthesist"?'Paste the code into <a href="https://github.com/setzstone/ScaleSpaceSynth" target="_blank" rel="noopener">Synthesist</a> or <a href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener">Cymatist</a>.':'Paste the code into <a href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener">Cymatist</a>.'}</div>
+        ${t.notes?`<p>${esc(t.notes)}</p>`:""}
+        <div class="code"><pre>${esc(t.code)}</pre><button type="button" class="copy">${j}Copy code</button></div>
+        <div class="note">${fer(t)?"Paste the code into the share box in Ferro.":t.source==="Synthesist"?'Paste the code into <a href="https://github.com/setzstone/ScaleSpaceSynth" target="_blank" rel="noopener">Synthesist</a> or <a href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener">Cymatist</a>.':'Paste the code into <a href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener">Cymatist</a>.'}</div>
         <h4>Coordinate</h4>
-        <dl class="coords">${G.map(o=>`<div><dt>${ot[o]||o}</dt><dd>${K(t.params[o])}</dd></div>`).join("")}</dl>
-        <details><summary>optics &amp; render settings</summary>
-          <div class="optics">${Object.entries({...t.params,...t.optics}).filter(([o,n])=>!G.includes(o)&&typeof n!="object").map(([o,n])=>`<span><b>${o}</b> ${K(n)}</span>`).join("")}</div>
+        <dl class="coords">${fer(t)?frow(FerroCode.facts(t)):G.map(o=>`<div><dt>${ot[o]||o}</dt><dd>${K((t.params||{})[o])}</dd></div>`).join("")}</dl>
+        <details><summary>${fer(t)?"dials":"optics &amp; render settings"}</summary>
+          <div class="optics">${(fer(t)?FerroCode.all(t):Object.entries({...t.params,...t.optics}).filter(([o,n])=>!G.includes(o)&&typeof n!="object").map(([o,n])=>[o,K(n)])).map(([o,n])=>`<span><b>${esc(o)}</b> ${esc(n)}</span>`).join("")}</div>
         </details>
-        <a class="cta" href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener">Get Cymatist on itch</a>
+        ${fer(t)?"":'<a class="cta" href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener">Get Cymatist on itch</a>'}
         <a class="bank" href="./submit.html">+ bank a grain</a>
         </div>
       </div>
