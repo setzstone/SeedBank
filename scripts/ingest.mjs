@@ -52,7 +52,9 @@ const GH_HOST = /(^|\.)(github\.com|githubusercontent\.com)$/;
 // and nobody's GitHub name stands behind it. The field counts only on an issue the owner opened.
 const viaFerro = field('Sent from') === 'Ferro' && !!process.env.KEEPER && process.env.ISSUE_USER === process.env.KEEPER;
 const RECEIVER = viaFerro && RECEIVE ? new URL(RECEIVE).hostname : '';
-const imageUrls = [...field('Screenshots').matchAll(/https?:\/\/[^\s)"'<>]+/g)].map(m => m[0])
+// Sent from the GitHub app, a picture stands wherever the cursor was, so with none under its heading the whole text is looked through.
+const inBody = body.match(/https:\/\/(github\.com\/user-attachments\/assets|user-images\.githubusercontent\.com)\/[^\s)"'<>]+/g) || [];
+const imageUrls = [...(field('Screenshots') || inBody.join('\n')).matchAll(/https?:\/\/[^\s)"'<>]+/g)].map(m => m[0])
   .filter(u => { try { return process.env.ALLOW_ANY_HOST || GH_HOST.test(new URL(u).hostname) || (RECEIVER && new URL(u).hostname === RECEIVER); } catch { return false; } });
 if (!imageUrls.length) fail('no screenshots attached');
 

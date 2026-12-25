@@ -1,5 +1,6 @@
 // What the action does with an event on a submission (an issue that carries the label "grain").
-//   preview: a submission arrived. Say on it what would be planted, or what is wrong with it.
+//   preview: a submission arrived. Say on it what would be planted, or what is wrong with it. One sent from the GitHub app
+//            carries no label, since the app has no issue forms: its title says what it is, and the action labels it.
 //   plant:   the owner approved it, with the label "approved" or with a reply that says only "approve".
 //   decline: the owner turned it down, with a reply that says only "decline".
 //   none:    anything else. A find that arrives approved (from the review page, receiver/) needs no preview.
@@ -10,6 +11,7 @@ const PLANT = ['approve', 'approved', 'plant'], DECLINE = ['decline', 'declined'
 
 export function decide({ event, action, label, labels = [], state, comment, commenter, owner }) {
   if (event === 'issues') {
+    if (action === 'opened') return state === 'open' && !labels.includes('grain') && !labels.includes('approved') ? 'preview' : 'none';
     if (action !== 'labeled') return 'none';
     if (label === 'approved') return 'plant';
     return label === 'grain' && state === 'open' && !labels.includes('approved') ? 'preview' : 'none';

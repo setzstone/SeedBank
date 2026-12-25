@@ -31,7 +31,7 @@
   .err { margin-top: 10px; font-size: 12px; color: #ff8a6a; display: none; } .err.on { display: block; }
   .btn { display: block; width: 100%; text-align: center; margin-top: 22px; padding: 13px 16px; border-radius: 3px; text-decoration: none; font: inherit; font-size: 13px;
     letter-spacing: .04em; color: rgb(var(--accent-rgb)); background: rgba(var(--accent-rgb), .08); border: 1px solid rgba(var(--accent-rgb), .45); cursor: pointer; }
-  .btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+  .btn:disabled { opacity: .35; pointer-events: none; }
   ol { font-size: 12px; color: var(--ink-dim); line-height: 1.6; padding-left: 18px; margin: 22px 0 0; }
   ol b { font-weight: 500; color: var(--ink); }
 </style>
@@ -57,7 +57,7 @@
     <dl class="coords" id="pv-coords"></dl>
   </div>
 
-  <a class="btn" id="go" href="#" aria-disabled="true" target="_blank" rel="noopener">Continue to screenshots →</a>
+  <form id="hand" method="get"><button class="btn" id="go" disabled>Continue to screenshots →</button></form>
 
   <ol>
     <li>The next page is a GitHub issue form, prefilled with your code. You'll need a GitHub account.</li>
@@ -105,7 +105,7 @@ function show(id, name, by, list, note) {
 }
 async function check() {
   const raw = $('code').value, m = raw.match(/SS1:[A-Za-z0-9_-]+/), share = m ? '' : FerroCode.shareIn(raw);
-  $('preview').classList.remove('on'); $('err').classList.remove('on'); $('go').setAttribute('aria-disabled', 'true'); current = null;
+  $('preview').classList.remove('on'); $('err').classList.remove('on'); $('go').disabled = true; current = null;
   const say = msg => { $('err').textContent = msg; $('err').classList.add('on'); };
   ferroSide(!!share);
   if (share) {   // a find's code from Ferro: name, description and finder travel inside it
@@ -115,7 +115,7 @@ async function check() {
       if (!f.name) { say('This code names no find. In Ferro, save the place as a find, then copy that find\'s code.'); return; }
       current = { code: FerroCode.PREFIX + share, name: f.name };
       show(f.id, f.name, f.by ? 'found by ' + f.by : 'no call sign in the code: your GitHub name will be used', FerroCode.facts(f), f.notes);
-      $('go').removeAttribute('aria-disabled'); link();
+      $('go').disabled = false; link();
     } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
     return;
   }
@@ -131,17 +131,31 @@ async function check() {
     if (missing.length) throw new Error('missing ' + missing.join(', '));
     current = { code: m[0], name: pl.n || '' };
     show(coordHash({ ...p, ...(pl.v || {}) }), pl.n || 'Untitled', pl.a ? 'found by ' + pl.a : 'no author in the code — your GitHub name will be used', COORD.map(k => [LABEL[k] || k, fmt(p[k])]));
-    $('go').removeAttribute('aria-disabled'); link();
+    $('go').disabled = false; link();
   } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
 }
+// The way to GitHub's form. The GitHub app claims links to github.com and opens a bare issue in place of the form, so this is
+// no link. Chrome on Android hands an app no form that is sent. An iPhone goes by the address alone, and the app leaves
+// github.com/login to the browser, so there the way runs through it: GitHub passes a signed-in visitor straight on.
+// `body` is for the app, should it open all the same: GitHub's form takes no notice of it, and scripts/ingest.mjs reads it.
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const URL_MAX = 7800;   // GitHub answers a longer address with an error (its limit is 8192 bytes for the whole request line)
 function link() {
   if (!current) return;
-  const q = new URLSearchParams({ template: 'grain.yml', title: 'Grain: ' + (current.name || 'untitled'), code: current.code, source: $('src').value });
-  $('go').href = `https://github.com/${REPO}/issues/new?${q}`;
+  const to = `https://github.com/${REPO}/issues/new`, login = 'https://github.com/login', source = $('src').value;
+  const q = new URLSearchParams({ template: 'grain.yml', title: 'Grain: ' + (current.name || 'untitled'), code: current.code, source });
+  const size = () => login.length + 11 + encodeURIComponent(to + '?' + q).length;   // as GitHub's own sign-in page carries it
+  q.set('body', '### Share code\n\n```text\n' + current.code + '\n```\n\n### Found in\n\n' + source + '\n\n### Screenshots\n\n');
+  if (size() > URL_MAX) q.delete('body');
+  const form = $('hand'), send = IOS ? [['return_to', to + '?' + q]] : [...q];
+  form.action = IOS ? login : to;
+  form.querySelectorAll('input').forEach(x => x.remove());
+  for (const [name, value] of send) form.append(Object.assign(document.createElement('input'), { type: 'hidden', name, value }));
 }
 let t; $('code').addEventListener('input', () => { clearTimeout(t); t = setTimeout(check, 250); });
 $('src').addEventListener('change', link);
 const pre = new URLSearchParams(location.search).get('code'); if (pre) { $('code').value = pre; check(); }
+addEventListener('pageshow', () => { if (!current && $('code').value) check(); });   // back from GitHub, the browser may have put the code in the box again
 </script>
 </body>
 </html>

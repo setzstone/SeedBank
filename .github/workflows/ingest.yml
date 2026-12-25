@@ -1,12 +1,13 @@
 name: Ingest grain
-# A submission is an issue that carries the label "grain".
+# A submission is an issue that carries the label "grain". The form puts it on. The GitHub app has no issue forms and files
+#   without it, so an issue that opens with a title starting "Grain:" and no label gets the label here.
 #   When one arrives, a comment says on it what would be planted, or what is wrong with it.
 #   The repository's owner plants it with the label "approved", or with a reply that says only "approve".
 #   The owner turns it down with a reply that says only "decline".
 # scripts/decide.mjs says which of these an event is. scripts/ingest.mjs reads the submission. scripts/plant.sh pushes.
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled]
   issue_comment:
     types: [created]
 permissions:
@@ -31,7 +32,7 @@ jobs:
           gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "@$KEEPER $TITLE. $PAGE"
           gh issue close "$ISSUE_NUMBER" --repo "$REPO"
   ingest:
-    if: contains(github.event.issue.labels.*.name, 'grain') && ((github.event_name == 'issues' && (github.event.label.name == 'grain' || github.event.label.name == 'approved')) || (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner))
+    if: (github.event_name == 'issues' && github.event.action == 'opened' && startsWith(github.event.issue.title, 'Grain:') && !contains(github.event.issue.labels.*.name, 'grain')) || (contains(github.event.issue.labels.*.name, 'grain') && ((github.event_name == 'issues' && (github.event.label.name == 'grain' || github.event.label.name == 'approved')) || (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner)))
     # One at a time for each submission. Two submissions may run side by side: plant.sh starts over when main has moved.
     concurrency:
       group: grain-${{ github.event.issue.number }}
@@ -72,6 +73,9 @@ jobs:
             if [ "$MODE" = "preview" ] && [ -n "$SEEN" ]; then CHANGED=yes; fi
           fi
           { echo "mode=$MODE"; echo "seal=$SEAL"; echo "changed=$CHANGED"; } >> "$GITHUB_OUTPUT"
+      - name: Label
+        if: github.event.action == 'opened' && steps.decide.outputs.mode == 'preview'
+        run: gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --add-label grain
       - name: Preview
         if: steps.decide.outputs.mode == 'preview'
         env:
