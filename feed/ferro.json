@@ -4,9 +4,34 @@
  "site": "https://setzstone.github.io/SeedBank/",
  "submit": "https://setzstone.github.io/SeedBank/submit.html",
  "receive": "",
- "updated": "2026-12-25T23:17:45Z",
- "count": 3,
+ "updated": "2026-12-25T23:29:34Z",
+ "count": 4,
  "grains": [
+  {
+   "id": "SS-SUF9CY",
+   "slug": "mine",
+   "name": "Mine",
+   "by": "setz",
+   "notes": "A mine from the deep",
+   "tags": [],
+   "planted": "2026-12-25T23:29:34Z",
+   "p": "S4812g8296l84q-463n-694h388a8f129b3351x-1437r488t701e253k953I427y294s200o35d100C972H56E2897T246V64M-67O69R-151J93K79L39W52D7893Y4A92B5Q8P280X8U0j100i0F4G50u2073p-664z1201v0w2N32Z889459137",
+   "v": {
+    "t": 0,
+    "s": 1,
+    "b": 0
+   },
+   "code": "SSF1:BcHJUsJAEADQX0n1OanqbWa654b7hvt-g2IQVAJCRIXi331vCwvIcKdG_Gbs8dP0q9EobRNdJ2I2sDGxD0UC_TakkpZq1iWkwkE-PMipcvpj1xUjziWMCHHfE5-EeMjm6Z41PkbtNzFdRb9tKNCZy3nyC_GnwAfJXF6057wXbuyaDZ_tAd8JcYpHehzwmzHJoolRN8RIa_zhS-FXM9fgJAlqWEPeQgcZa1hBphqGkHFXQwsZ-tO2QA0jyNCrZtO2VOPlfFZ1k1KNSllADQPIsCrdBnb_",
+   "picture": {
+    "square": "https://setzstone.github.io/SeedBank/img/mine.sq.jpg",
+    "hero": "https://setzstone.github.io/SeedBank/img/mine.jpg",
+    "full": "https://setzstone.github.io/SeedBank/img/mine.full.jpg",
+    "width": 1080,
+    "height": 2160
+   },
+   "page": "https://setzstone.github.io/SeedBank/?g=mine",
+   "submittedBy": "setzstone"
+  },
   {
    "id": "SS-P37NTG",
    "slug": "nested-holocube",
