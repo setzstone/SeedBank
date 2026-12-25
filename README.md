@@ -14,6 +14,8 @@ app/src/grains/*.json          grain records (the waypoint shape the games expor
 docs/index.html                built, self-contained (~870 KB)
 ```
 
+`ferro/` is a test build of Scale Space Ferro. It has its own license and is not under this repository's MIT License.
+
 The engine needs WebGPU. Chrome/Edge/Brave on Android, Safari on iOS 18+, all current desktops.
 
 ## Build
