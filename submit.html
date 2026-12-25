@@ -23,6 +23,7 @@
   .preview.on { display: block; } .preview .id { font-size: 12px; color: rgb(var(--accent-rgb)); letter-spacing: .06em; }
   .preview h2 { margin: 2px 0 2px; font-size: 20px; font-weight: 500; overflow-wrap: anywhere; } .preview .by { font-size: 12px; color: var(--ink-dim); margin-bottom: 12px; overflow-wrap: anywhere; }
   .preview .note { font-size: 12px; line-height: 1.5; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .coords + .note { margin: 14px 0 0; }
   select:disabled { opacity: 1; }
   [hidden] { display: none !important; }
   .coords { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; font-size: 12px; margin: 0; }
@@ -55,11 +56,13 @@
     <div class="by" id="pv-by"></div>
     <p class="note" id="pv-note" hidden></p>
     <dl class="coords" id="pv-coords"></dl>
+    <p class="note" id="pv-there" hidden>This find has already been submitted successfully.</p>
   </div>
 
   <form id="hand" method="get"><button class="btn" id="go" disabled>Continue to screenshots →</button></form>
+  <a class="btn" id="there" hidden>See it →</a>
 
-  <ol>
+  <ol id="steps">
     <li>The next page is a GitHub issue form, prefilled with your code. You'll need a GitHub account.</li>
     <li>Attach <b>at least one screenshot</b> there. The first becomes the hero; wide and full-size is best.</li>
     <li>Add a YouTube link if you have one, then submit. A maintainer approves it and it appears on the site.</li>
@@ -88,7 +91,7 @@ async function unpack(part) {
   return JSON.parse(text);
 }
 const $ = id => document.getElementById(id);
-let current = null;
+let current = null, asked = 0;
 const esc = v => String(v).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 const rows = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 function ferroSide(on) {   // Ferro is in the list only while a Ferro code is in the box: the code itself says where it is from
@@ -103,7 +106,39 @@ function show(id, name, by, list, note) {
   $('pv-note').textContent = note || ''; $('pv-note').hidden = !note;
   $('preview').classList.add('on');
 }
+// The finds that are there already: planted, or sent in with a picture and waiting on GitHub. With no answer the page goes on
+// without them, and the action looks again when a submission arrives (scripts/ingest.mjs has the same rule).
+const list = (url) => fetch(url, { cache: 'no-cache' }).then(r => r.json()).catch(() => null);
+const there = () => ({
+  bank: list('./grains.json'),
+  waiting: list(`https://api.github.com/repos/${REPO}/issues?labels=grain&state=open&per_page=100`),
+});
+let known = there();
+const keyIn = async (text) => {   // everything the code in a text says, as one string: two finds are the same when these are
+  try {
+    const m = text.match(/SS1:[A-Za-z0-9_-]+/);
+    return m ? JSON.stringify(await unpack(m[0].slice(4))) : FerroCode.key(FerroCode.fromShare(await unpack(FerroCode.shareIn(text))));
+  } catch { return ''; }
+};
+async function first(code) {   // the one that is there with everything the same, if any
+  const key = await keyIn(code), wait = p => Promise.race([p, new Promise(r => setTimeout(r, 3000, null))]);
+  const [bank, waiting] = await Promise.all([wait(known.bank), wait(known.waiting)]);
+  for (const g of Object.values(bank || {})) if (key && (g.source === 'Ferro' ? FerroCode.grainKey(g) : await keyIn(g.code)) === key) return { id: g.coordId, url: './?g=' + encodeURIComponent(g.slug) };
+  for (const w of Array.isArray(waiting) ? waiting : [])
+    if (key && /github\.com\/user-attachments\/assets|user-images\.githubusercontent\.com/.test(w.body || '') && await keyIn(w.body) === key) return { url: `https://github.com/${REPO}/issues/${+w.number}` };
+  return null;
+}
+function met(one) {   // one: the find that is there already, or null
+  $('pv-there').hidden = $('there').hidden = !one; $('hand').hidden = $('steps').hidden = !!one;
+  if (one) { $('there').href = one.url; if (one.id) $('pv-id').textContent = one.id; }
+}
+async function ready(turn) {
+  const one = await first(current.code);
+  if (turn !== asked) return;   // another code is in the box by now
+  met(one); $('go').disabled = !!one; link();
+}
 async function check() {
+  const turn = ++asked; met(null);
   const raw = $('code').value, m = raw.match(/SS1:[A-Za-z0-9_-]+/), share = m ? '' : FerroCode.shareIn(raw);
   $('preview').classList.remove('on'); $('err').classList.remove('on'); $('go').disabled = true; current = null;
   const say = msg => { $('err').textContent = msg; $('err').classList.add('on'); };
@@ -115,7 +150,7 @@ async function check() {
       if (!f.name) { say('This code names no find. In Ferro, save the place as a find, then copy that find\'s code.'); return; }
       current = { code: FerroCode.PREFIX + share, name: f.name };
       show(f.id, f.name, f.by ? 'found by ' + f.by : 'no call sign in the code: your GitHub name will be used', FerroCode.facts(f), f.notes);
-      $('go').disabled = false; link();
+      await ready(turn);
     } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
     return;
   }
@@ -131,7 +166,7 @@ async function check() {
     if (missing.length) throw new Error('missing ' + missing.join(', '));
     current = { code: m[0], name: pl.n || '' };
     show(coordHash({ ...p, ...(pl.v || {}) }), pl.n || 'Untitled', pl.a ? 'found by ' + pl.a : 'no author in the code — your GitHub name will be used', COORD.map(k => [LABEL[k] || k, fmt(p[k])]));
-    $('go').disabled = false; link();
+    await ready(turn);
   } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
 }
 // The way to GitHub's form. The GitHub app claims links to github.com and opens a bare issue in place of the form, so this is
@@ -155,7 +190,8 @@ function link() {
 let t; $('code').addEventListener('input', () => { clearTimeout(t); t = setTimeout(check, 250); });
 $('src').addEventListener('change', link);
 const pre = new URLSearchParams(location.search).get('code'); if (pre) { $('code').value = pre; check(); }
-addEventListener('pageshow', () => { if (!current && $('code').value) check(); });   // back from GitHub, the browser may have put the code in the box again
+// Back from GitHub, the browser may have put the code in the box again, or kept the whole page: a find that was sent just now is there by then.
+addEventListener('pageshow', e => { if (e.persisted) known = there(); if ((e.persisted || !current) && $('code').value) check(); });
 </script>
 </body>
 </html>

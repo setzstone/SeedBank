@@ -4,3 +4,5 @@ node_modules/
 .ingest-preview
 receiver/.wrangler/
 receiver/.dev.vars
+.ingest-repeat
+.waiting.json

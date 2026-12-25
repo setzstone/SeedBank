@@ -82,11 +82,16 @@ jobs:
           MODE: preview
           SEAL: ${{ steps.decide.outputs.seal }}
           CHANGED: ${{ steps.decide.outputs.changed }}
+        # A find sent twice gets the link to the first one, on the site or still waiting here, and the second is closed.
         # A submission that can't be planted is an answer to the person who sent it, not a failed run.
         run: |
+          gh api "repos/$REPO/issues?labels=grain&state=open&per_page=100" --jq "[.[] | select(.number < $ISSUE_NUMBER and .pull_request == null) | {body, html_url}]" > .waiting.json || echo '[]' > .waiting.json
           if node scripts/ingest.mjs; then
             printf '\n<!-- seal %s -->\n' "$SEAL" >> .ingest-preview
             gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body-file .ingest-preview
+          elif [ -f .ingest-repeat ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body-file .ingest-repeat
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned"
           else
             gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "This can't be planted as it stands: $(cat .ingest-error 2>/dev/null || echo 'the code did not read')"
           fi
@@ -111,6 +116,11 @@ jobs:
       - name: Report failure
         if: failure() && steps.decide.outputs.mode == 'plant'
         run: |
+          if [ -f .ingest-repeat ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body-file .ingest-repeat
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned"
+            exit 0
+          fi
           MSG=$(cat .ingest-error 2>/dev/null || echo "the step failed; see the Actions log")
           gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Couldn't plant this one: $MSG"
           gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --remove-label approved || true

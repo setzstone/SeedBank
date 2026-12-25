@@ -18,6 +18,7 @@ export function ferroFeed(registry, site = SITE) {
       p,
     };
     if (g.look) e.v = g.look;
+    if (g.filled) e.filled = g.filled;   // what the find's code left empty: 'by', 'notes'
     e.code = pack({ p, look: g.look, name: g.name, notes, by });
     e.picture = { square: abs(g.square), hero: abs(g.hero), full: abs(g.hero && g.hero.replace(/\.jpg$/i, '.full.jpg')) };
     if (Array.isArray(g.size)) { e.picture.width = g.size[0]; e.picture.height = g.size[1]; }

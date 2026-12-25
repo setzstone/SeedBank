@@ -6,7 +6,7 @@ git config user.name "seedbank-bot"
 git config user.email "seedbank-bot@users.noreply.github.com"
 BRANCH=${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}
 for try in 1 2 3 4 5; do
-  rm -f .ingest-slug .ingest-error
+  rm -f .ingest-slug .ingest-error .ingest-repeat
   node scripts/ingest.mjs
   git add grains.json img feed
   git commit -q -m "grain: $(cat .ingest-slug) (#${ISSUE_NUMBER:-0})"

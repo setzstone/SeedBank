@@ -141,14 +141,24 @@
     if ('b' in v) o.b = v.b ? 1 : 0;
     return o;
   }
+  /* What makes one find: everything its code says (all 48 dials, resolution, seed, look, name, description, finder), as one
+     string. Two finds are the same only when these are equal; anything different makes a new find. */
+  function key(g) { return JSON.stringify(toShare(g)); }
+  /* The same string for a grain on the bank. filled: what its code left empty and the bank filled in from the submission. */
+  function grainKey(g) {
+    var f = g.filled || [];
+    return key({ p: g.p || g.code, look: g.look, name: g.name, notes: f.indexOf('notes') < 0 ? g.notes : '', by: f.indexOf('by') < 0 ? g.authorName : '' });
+  }
   /* Reads the JSON of a share code. The coordinates must be nothing but a whole Ferro code. */
   function fromShare(j) {
     if (!j || typeof j !== 'object' || Array.isArray(j) || typeof j.p !== 'string') return { ok: false, error: 'the code holds no coordinates' };
     if (!/^(?:[A-Za-z]-?\d+)+$/.test(j.p)) return { ok: false, error: 'the coordinates in the code cannot be read' };
     var r = read(j.p);
     if (!r.ok) return r;
-    return { ok: true, p: r.code, dials: r.dials, cells: r.cells, seed: r.seed, id: r.id,
+    var f = { ok: true, p: r.code, dials: r.dials, cells: r.cells, seed: r.seed, id: '',
       name: clean(j.n, NAME_MAX), by: clean(j.a, BY_MAX), notes: clean(j.d, NOTE_MAX), look: look(j.v) };
+    f.id = hash(key(f));   // made from all of it, so a find that differs in anything has its own
+    return f;
   }
   /* The JSON a share code holds for a grain, keys in the order Ferro writes them. A key with nothing to say is left out. */
   function toShare(g) {
@@ -161,6 +171,6 @@
   }
 
   root.FerroCode = { read: read, fmt: fmt, facts: facts, all: all, DIALS: DIALS, FLUIDS: FLUIDS,
-    PREFIX: PREFIX, shareIn: shareIn, fromShare: fromShare, toShare: toShare, clean: clean,
+    PREFIX: PREFIX, shareIn: shareIn, fromShare: fromShare, toShare: toShare, key: key, grainKey: grainKey, hash: hash, clean: clean,
     NAME_MAX: NAME_MAX, NOTE_MAX: NOTE_MAX, BY_MAX: BY_MAX, JSON_MAX: JSON_MAX };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
