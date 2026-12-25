@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review: Scale Space SeedBank (check page, test content)</title><meta name="robots" content="noindex">
+<style>
+  :root { --accent-rgb: 255, 170, 85; --ink: #e8e2d6; --ink-dim: rgba(232,226,214,.62); --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, monospace; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: #000; color: var(--ink); font-family: var(--mono); }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,200,130,.045) 0 1px, transparent 1px 3px); mix-blend-mode: screen; }
+  main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom)); }
+  .mark { font-size: 12px; margin-bottom: 28px; } .mark b { font-weight: 500; color: rgb(var(--accent-rgb)); } .mark a { color: inherit; text-decoration: none; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+  .lede { font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 22px; max-width: 52ch; }
+  label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); margin: 18px 0 8px; }
+  input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid rgba(var(--accent-rgb), .25); border-radius: 3px; padding: 10px 12px; }
+  input:focus { outline: none; border-color: rgba(var(--accent-rgb), .7); }
+  .preview { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(var(--accent-rgb), .18); border-radius: 3px; background: rgba(255,255,255,.02); }
+  .preview .id { font-size: 12px; color: rgb(var(--accent-rgb)); letter-spacing: .06em; }
+  .preview h2 { margin: 2px 0 2px; font-size: 20px; font-weight: 500; overflow-wrap: anywhere; } .preview .by { font-size: 12px; color: var(--ink-dim); margin-bottom: 12px; overflow-wrap: anywhere; }
+  .preview .note { font-size: 12px; line-height: 1.5; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .preview img { display: block; width: 100%; height: 62vh; object-fit: contain; background: #000; border-radius: 3px; margin-bottom: 14px; }
+  .coords { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; font-size: 12px; margin: 0; }
+  .coords div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .coords dt { color: var(--ink-dim); } .coords dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .err { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #ff8a6a; }
+  .btn { display: block; width: 100%; text-align: center; margin-top: 22px; padding: 13px 16px; border-radius: 3px; text-decoration: none; font: inherit; font-size: 13px;
+    letter-spacing: .04em; color: rgb(var(--accent-rgb)); background: rgba(var(--accent-rgb), .08); border: 1px solid rgba(var(--accent-rgb), .45); cursor: pointer; }
+  .btn.quiet { color: var(--ink); background: none; border-color: rgba(232,226,214,.3); }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  h3 { font-size: 11px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); margin: 34px 0 4px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .row span { min-width: 0; overflow-wrap: anywhere; } .row i { font-style: normal; color: var(--ink-dim); }
+  .link { flex: none; font: inherit; font-size: 12px; color: rgb(var(--accent-rgb)); background: none; border: 0; padding: 14px 0; cursor: pointer; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark"><a href="/"><b>Scale Space</b> SeedBank</a></div>
+  <h1>2 finds to review</h1>
+
+  <section class="preview">
+    <img src="../img/layered-cube.jpg" alt="&lt;b&gt;WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW">
+    <div class="id">SS-B1WOEG</div>
+    <h2>&lt;b&gt;WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW</h2>
+    <div class="by">found by MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</div>
+    <p class="note">&lt;script&gt;alert(1)&lt;/script&gt;DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD</p>
+    <dl class="coords"><div><dt>fluid</dt><dd>ferrofluid</dd></div><div><dt>rule</dt><dd>none</dd></div><div><dt>resolution</dt><dd>max</dd></div><div><dt>seed</dt><dd>11</dd></div></dl>
+    <div class="keys"><form method="post" action="#decline"><input type="hidden" name="key" value="a6993362-8bf2-4030-8d66-50932082d1ef"><button class="btn quiet">Decline</button></form><form method="post" action="#approve"><input type="hidden" name="key" value="a6993362-8bf2-4030-8d66-50932082d1ef"><button class="btn">Approve</button></form></div>
+  </section>
+  <section class="preview">
+    <img src="../img/layered-cube.jpg" alt="distichous">
+    <div class="id">SS-CJ45UV</div>
+    <h2>distichous</h2>
+    <div class="by">found by setz</div>
+    <p class="note">A note.</p>
+    <dl class="coords"><div><dt>fluid</dt><dd>ferrofluid</dd></div><div><dt>rule</dt><dd>none</dd></div><div><dt>resolution</dt><dd>high</dd></div><div><dt>seed</dt><dd>7</dd></div></dl>
+    <div class="keys"><form method="post" action="#decline"><input type="hidden" name="key" value="8c40455b-c37e-4c98-a766-d2dcf57193e4"><button class="btn quiet">Decline</button></form><form method="post" action="#approve"><input type="hidden" name="key" value="8c40455b-c37e-4c98-a766-d2dcf57193e4"><button class="btn">Approve</button></form></div>
+  </section>
+
+  <h3>Decided</h3>
+  <div class="row"><span>Clelia curve <i>approved</i></span><a class="link" href="https://github.com/setzstone/SeedBank/issues/3" target="_blank" rel="noopener">GitHub</a></div>
+  <h3>Settings</h3>
+  <div class="row"><span>GitHub key: works until 2027-12-25</span></div>
+  <div class="row"><span>Email notice</span><form method="post" action="#test-notice"><button class="link">Send a test</button></form></div>
+  <div class="row"><span>This device</span><form method="post" action="#sign-out"><button class="link">Sign out</button></form></div>
+</main>
+</body>
+</html>

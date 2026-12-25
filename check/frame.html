@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeedBank check page</title>
+<style>
+  body { margin: 0; padding: 8px; background: #222; color: #ccc; font: 12px monospace; display: grid; justify-items: center; gap: 8px; }
+  iframe { border: 0; width: 360px; height: 745px; background: #000; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<div>check page, test content, 360 wide, <span id="h"></span> tall <button id="short">shorter</button> <button id="tall">taller</button></div>
+<iframe id="f" title="SeedBank at phone width"></iframe>
+<script>
+  // Shows the page beside it at the size of a phone's in-app browser. The two keys change the height, as a browser's bar does when it hides or shows.
+  const f = document.getElementById('f'), h = document.getElementById('h');
+  const set = v => { f.style.height = v + 'px'; h.textContent = v; };
+  document.getElementById('short').onclick = () => set(689);
+  document.getElementById('tall').onclick = () => set(745);
+  set(745); f.src = './review.html';
+</script>
+</body>
+</html>
