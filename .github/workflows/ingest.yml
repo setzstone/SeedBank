@@ -101,6 +101,11 @@ jobs:
           npm install --no-save sharp@0.33
           bash scripts/plant.sh
           SLUG=$(cat .ingest-slug); OWNER=${REPO%%/*}; NAME=${REPO##*/}
+          # The site takes about a minute to rebuild after the push. The link is given once it opens (or after four minutes).
+          for i in $(seq 48); do
+            if curl -fsS "${SITE}grains.json?v=$ISSUE_NUMBER-$i" 2>/dev/null | jq -e --arg s "$SLUG" 'has($s)' >/dev/null 2>&1; then break; fi
+            sleep 5
+          done
           gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Planted. https://$OWNER.github.io/$NAME/?g=$SLUG"
           gh issue close "$ISSUE_NUMBER" --repo "$REPO"
       - name: Report failure
