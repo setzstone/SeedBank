@@ -30,7 +30,7 @@ const CSS = `
   .btn:focus-visible, .link:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
   .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   h3 { font-size: 11px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); margin: 34px 0 4px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; min-height: 43px; border-bottom: 1px solid rgba(255,255,255,.06); }
   .row span { min-width: 0; overflow-wrap: anywhere; } .row i { font-style: normal; color: var(--ink-dim); }
   .link { flex: none; font: inherit; font-size: 12px; color: rgb(var(--accent-rgb)); background: none; border: 0; padding: 14px 0; cursor: pointer; text-decoration: none; }`;
 
