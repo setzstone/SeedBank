@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { pack } from './share.mjs';
 
 export const SITE = process.env.SITE || 'https://setzstone.github.io/SeedBank/';
+// Where Ferro sends a find with no GitHub account: the service in receiver/, ending in /submit. Empty until it is running.
+export const RECEIVE = '';
 
 export function ferroFeed(registry, site = SITE) {
   const abs = p => (p ? new URL(p, site).href : '');
@@ -23,7 +25,7 @@ export function ferroFeed(registry, site = SITE) {
     e.submittedBy = g.submittedBy || '';
     return e;
   }).sort((a, b) => b.planted.localeCompare(a.planted) || a.slug.localeCompare(b.slug));
-  return { feed: 1, app: 'Ferro', site, submit: new URL('submit.html', site).href, updated: grains.length ? grains[0].planted : '', count: grains.length, grains };
+  return { feed: 1, app: 'Ferro', site, submit: new URL('submit.html', site).href, receive: RECEIVE, updated: grains.length ? grains[0].planted : '', count: grains.length, grains };
 }
 
 export function writeFerroFeed(registry, site = SITE) {

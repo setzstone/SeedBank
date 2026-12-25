@@ -13,6 +13,23 @@ permissions:
   contents: write
   issues: write
 jobs:
+  # The service in receiver/ opens an issue with the label "notice" when finds from Ferro wait for review. GitHub mails
+  # nobody about their own acts, and that service files with the owner's key, so the notice is this comment, from the bot.
+  notice:
+    if: github.event_name == 'issues' && github.event.label.name == 'notice' && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          KEEPER: ${{ github.repository_owner }}
+          TITLE: ${{ github.event.issue.title }}
+          PAGE: ${{ github.event.issue.body }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "@$KEEPER $TITLE. $PAGE"
+          gh issue close "$ISSUE_NUMBER" --repo "$REPO"
   ingest:
     if: contains(github.event.issue.labels.*.name, 'grain') && ((github.event_name == 'issues' && (github.event.label.name == 'grain' || github.event.label.name == 'approved')) || (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner))
     # One at a time for each submission. Two submissions may run side by side: plant.sh starts over when main has moved.
@@ -38,6 +55,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           ACTION: ${{ github.event.action }}
           LABEL: ${{ github.event.label.name }}
+          LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
           STATE: ${{ github.event.issue.state }}
           COMMENT: ${{ github.event.comment.body }}
           COMMENTER: ${{ github.event.comment.user.login }}

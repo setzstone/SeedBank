@@ -1,0 +1,15 @@
+// The service that takes finds straight from Ferro. Cloudflare builds it from this folder on each push to main.
+// Two secrets are set by hand in Cloudflare (Settings, Variables and Secrets), never here:
+//   GITHUB_KEY       a fine-grained GitHub key for this repository alone, with Issues: read and write, nothing else
+//   REVIEW_PASSWORD  opens the review page; 12 characters or more
+{
+  "name": "seedbank-finds",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "REPO": "setzstone/SeedBank", "SITE": "https://setzstone.github.io/SeedBank/", "GITHUB_API": "https://api.github.com" },
+  "durable_objects": { "bindings": [{ "name": "INBOX", "class_name": "Inbox" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Inbox"] }]
+}

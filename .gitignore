@@ -2,3 +2,5 @@ node_modules/
 .ingest-slug
 .ingest-error
 .ingest-preview
+receiver/.wrangler/
+receiver/.dev.vars
