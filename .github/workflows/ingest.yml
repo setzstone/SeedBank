@@ -1,58 +1,89 @@
 name: Ingest grain
+# A submission is an issue that carries the label "grain".
+#   When one arrives, a comment says on it what would be planted, or what is wrong with it.
+#   The repository's owner plants it with the label "approved", or with a reply that says only "approve".
+#   The owner turns it down with a reply that says only "decline".
+# scripts/decide.mjs says which of these an event is. scripts/ingest.mjs reads the submission. scripts/plant.sh pushes.
 on:
   issues:
     types: [labeled]
+  issue_comment:
+    types: [created]
 permissions:
   contents: write
   issues: write
-# One at a time: two grains approved together would both write grains.json.
-concurrency:
-  group: ingest
-  cancel-in-progress: false
 jobs:
   ingest:
-    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'grain')
+    if: contains(github.event.issue.labels.*.name, 'grain') && ((github.event_name == 'issues' && (github.event.label.name == 'grain' || github.event.label.name == 'approved')) || (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner))
+    # One at a time for each submission. Two submissions may run side by side: plant.sh starts over when main has moved.
+    concurrency:
+      group: grain-${{ github.event.issue.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_USER: ${{ github.event.issue.user.login }}
+      KEEPER: ${{ github.repository_owner }}
+      SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm install --no-save sharp@0.33
-      - name: Ingest
+      - name: Decide
+        id: decide
         env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_USER: ${{ github.event.issue.user.login }}
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: node scripts/ingest.mjs
-      - name: Commit
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          LABEL: ${{ github.event.label.name }}
+          STATE: ${{ github.event.issue.state }}
+          COMMENT: ${{ github.event.comment.body }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          OWNER: ${{ github.repository_owner }}
+        # A reply of "approve" speaks about what the last preview showed. If the submission was edited since (or was never
+        # shown), it is shown again instead of planted. The label is put on by hand on the issue's own page, so it counts as is.
         run: |
-          git config user.name "seedbank-bot"
-          git config user.email "seedbank-bot@users.noreply.github.com"
-          git add grains.json img feed
-          git diff --cached --quiet || git commit -m "grain: $(cat .ingest-slug) (#$ISSUE_NUMBER)"
-          git push
+          MODE=$(node scripts/decide.mjs)
+          SEAL=$(printf '%s' "$ISSUE_BODY" | sha256sum | cut -c1-32)
+          CHANGED=no
+          if [ "$MODE" = "plant" ] && [ "$EVENT" = "issue_comment" ]; then
+            SEEN=$(gh api --paginate "repos/$REPO/issues/$ISSUE_NUMBER/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' | sed -n 's/^<!-- seal \([0-9a-f]\{32\}\) -->$/\1/p' | tail -n 1)
+            if [ "$SEEN" != "$SEAL" ]; then MODE=preview; fi
+            if [ "$MODE" = "preview" ] && [ -n "$SEEN" ]; then CHANGED=yes; fi
+          fi
+          { echo "mode=$MODE"; echo "seal=$SEAL"; echo "changed=$CHANGED"; } >> "$GITHUB_OUTPUT"
+      - name: Preview
+        if: steps.decide.outputs.mode == 'preview'
         env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-      - name: Close issue
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          REPO: ${{ github.repository }}
+          MODE: preview
+          SEAL: ${{ steps.decide.outputs.seal }}
+          CHANGED: ${{ steps.decide.outputs.changed }}
+        # A submission that can't be planted is an answer to the person who sent it, not a failed run.
         run: |
+          if node scripts/ingest.mjs; then
+            printf '\n<!-- seal %s -->\n' "$SEAL" >> .ingest-preview
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body-file .ingest-preview
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "This can't be planted as it stands: $(cat .ingest-error 2>/dev/null || echo 'the code did not read')"
+          fi
+      - name: Decline
+        if: steps.decide.outputs.mode == 'decline'
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Thank you for sending this in. It was not planted this time."
+          gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned"
+      - name: Plant
+        if: steps.decide.outputs.mode == 'plant'
+        run: |
+          npm install --no-save sharp@0.33
+          bash scripts/plant.sh
           SLUG=$(cat .ingest-slug); OWNER=${REPO%%/*}; NAME=${REPO##*/}
           gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Planted. https://$OWNER.github.io/$NAME/?g=$SLUG"
           gh issue close "$ISSUE_NUMBER" --repo "$REPO"
       - name: Report failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          REPO: ${{ github.repository }}
+        if: failure() && steps.decide.outputs.mode == 'plant'
         run: |
-          MSG=$(cat .ingest-error 2>/dev/null || echo "ingest failed; see the Actions log")
+          MSG=$(cat .ingest-error 2>/dev/null || echo "the step failed; see the Actions log")
           gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Couldn't plant this one: $MSG"
-          gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --remove-label approved
+          gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --remove-label approved || true

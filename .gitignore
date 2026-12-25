@@ -1,3 +1,4 @@
 node_modules/
 .ingest-slug
 .ingest-error
+.ingest-preview
