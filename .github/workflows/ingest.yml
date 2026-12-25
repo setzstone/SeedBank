@@ -25,12 +25,13 @@ jobs:
           ISSUE_USER: ${{ github.event.issue.user.login }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: node scripts/ingest.mjs
       - name: Commit
         run: |
           git config user.name "seedbank-bot"
           git config user.email "seedbank-bot@users.noreply.github.com"
-          git add grains.json img
+          git add grains.json img feed
           git diff --cached --quiet || git commit -m "grain: $(cat .ingest-slug) (#$ISSUE_NUMBER)"
           git push
         env:

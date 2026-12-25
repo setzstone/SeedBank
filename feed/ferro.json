@@ -1,0 +1,30 @@
+{
+ "feed": 1,
+ "app": "Ferro",
+ "site": "https://setzstone.github.io/SeedBank/",
+ "submit": "https://setzstone.github.io/SeedBank/submit.html",
+ "updated": "2026-12-25T01:35:00Z",
+ "count": 1,
+ "grains": [
+  {
+   "id": "SS-CL1R6N",
+   "slug": "layered-cube",
+   "name": "Layered Cube",
+   "by": "setz",
+   "notes": "",
+   "tags": [],
+   "planted": "2026-12-25T01:35:00Z",
+   "p": "S-5230g24000l220q600n-20h197a131f250b4000x240r153t680e980k-1000I1800y10s200o35d100C130H10000E20T58V83M98O4777R240J0K100L0W1200D0Y0A100B5Q17P101X8U0j100i0F4G50u772p358z705v0w2N32Z1383827991",
+   "code": "SSF1:FcnJTgJBEIDhVzF1ZpK_qqfp6rkp7uIuuNyG0O5BZFHB-O6G7_r9ylQaua6iBZ6sBt7N-OzCpDKeNadWgz5aZLTJH6uZaQyLrlOy81YpcKQOK2Vu8BHiWKGngcPNsWfcRB96OM1-XqeUrqzmmBOFPrdqsMs92wo78VLThaJ3PuBV4YX9-iCyTMmmIfo6Eb_4trNgDxo8uKWcVToykUb67arMynirtxwV6UgrjczLYi1__w",
+   "picture": {
+    "square": "https://setzstone.github.io/SeedBank/img/layered-cube.sq.jpg",
+    "hero": "https://setzstone.github.io/SeedBank/img/layered-cube.jpg",
+    "full": "https://setzstone.github.io/SeedBank/img/layered-cube.full.jpg",
+    "width": 1080,
+    "height": 1451
+   },
+   "page": "https://setzstone.github.io/SeedBank/?g=layered-cube",
+   "submittedBy": "setzstone"
+  }
+ ]
+}

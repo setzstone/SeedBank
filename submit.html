@@ -22,6 +22,7 @@
   .preview { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(var(--accent-rgb), .18); border-radius: 3px; background: rgba(255,255,255,.02); display: none; }
   .preview.on { display: block; } .preview .id { font-size: 12px; color: rgb(var(--accent-rgb)); letter-spacing: .06em; }
   .preview h2 { margin: 2px 0 2px; font-size: 20px; font-weight: 500; overflow-wrap: anywhere; } .preview .by { font-size: 12px; color: var(--ink-dim); margin-bottom: 12px; overflow-wrap: anywhere; }
+  .preview .note { font-size: 12px; line-height: 1.5; margin: 0 0 12px; overflow-wrap: anywhere; }
   select:disabled { opacity: 1; }
   [hidden] { display: none !important; }
   .coords { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; font-size: 12px; margin: 0; }
@@ -42,23 +43,17 @@
   <p class="lede">Found something worth going back to? Paste its share code. If it reads, you'll see it below, and the next step takes you to a form where you attach screenshots.</p>
 
   <label for="code">Share code</label>
-  <textarea id="code" placeholder="SS1:... or a code from Ferro" spellcheck="false" autocapitalize="off"></textarea>
+  <textarea id="code" placeholder="SS1:... or SSF1:..." spellcheck="false" autocapitalize="off"></textarea>
   <div class="err" id="err"></div>
 
   <label for="src">Found in</label>
   <select id="src"><option>Cymatist</option><option>Synthesist</option></select>
 
-  <div id="words" hidden>
-    <label for="name">Name</label>
-    <input id="name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
-    <label for="by">Call sign</label>
-    <input id="by" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
-  </div>
-
   <div class="preview" id="preview">
     <div class="id" id="pv-id"></div>
     <h2 id="pv-name"></h2>
     <div class="by" id="pv-by"></div>
+    <p class="note" id="pv-note" hidden></p>
     <dl class="coords" id="pv-coords"></dl>
   </div>
 
@@ -83,65 +78,69 @@ function coordHash(pp) {
   let n = 0; for (let i = 0; i < h.length; i++) n = ((n << 5) - n) + h.charCodeAt(i) | 0;
   return 'SS-' + Math.abs(n).toString(36).toUpperCase().slice(0, 8);
 }
-async function decode(code) {
-  let b64 = code.slice(4).replace(/-/g, '+').replace(/_/g, '/'); b64 += '='.repeat((4 - b64.length % 4) % 4);
+// The base64url part of a code -> its JSON. Raw-deflated as a rule; plain JSON where the device that wrote it could not compress.
+async function unpack(part) {
+  let b64 = part.replace(/-/g, '+').replace(/_/g, '/'); b64 += '='.repeat((4 - b64.length % 4) % 4);
   const bytes = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
-  const ds = new DecompressionStream('deflate-raw');
-  const stream = new Blob([bytes]).stream().pipeThrough(ds);
-  return JSON.parse(await new Response(stream).text());
+  let text;
+  try { text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+  catch { text = new TextDecoder().decode(bytes); }
+  return JSON.parse(text);
 }
 const $ = id => document.getElementById(id);
 let current = null;
 const esc = v => String(v).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 const rows = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-function ferroSide(on) {   // a Ferro code carries no words, so the page asks for the name and the call sign; an SS1 code brings both
-  const src = $('src');   // Ferro is in the list only while a Ferro code is in the box: the code itself says where it is from
-  $('words').hidden = !on; src.disabled = on;
+function ferroSide(on) {   // Ferro is in the list only while a Ferro code is in the box: the code itself says where it is from
+  const src = $('src');
+  src.disabled = on;
   if (on && src.options.length < 3) src.add(new Option('Ferro'));
   if (!on && src.options.length > 2) src.remove(2);
   if (on) src.value = 'Ferro';
 }
-function show(id, name, by, list) {
+function show(id, name, by, list, note) {
   $('pv-id').textContent = id; $('pv-name').textContent = name; $('pv-by').textContent = by; $('pv-coords').innerHTML = rows(list);
+  $('pv-note').textContent = note || ''; $('pv-note').hidden = !note;
   $('preview').classList.add('on');
 }
-function words() {   // the preview and the link follow the name and call sign as they are typed
-  if (!current || !current.ferro) return;
-  const name = $('name').value.trim(), by = $('by').value.trim();
-  show(current.ferro.id, name || 'Untitled', by ? 'found by ' + by : 'no call sign: your GitHub name will be used', FerroCode.facts(current.ferro));
-  if (name) $('go').removeAttribute('aria-disabled'); else $('go').setAttribute('aria-disabled', 'true');
-  link();
-}
 async function check() {
-  const raw = $('code').value, m = raw.match(/SS1:[A-Za-z0-9_-]+/);
+  const raw = $('code').value, m = raw.match(/SS1:[A-Za-z0-9_-]+/), share = m ? '' : FerroCode.shareIn(raw);
   $('preview').classList.remove('on'); $('err').classList.remove('on'); $('go').setAttribute('aria-disabled', 'true'); current = null;
   const say = msg => { $('err').textContent = msg; $('err').classList.add('on'); };
-  if (!m) {
-    const f = FerroCode.read(raw);
-    ferroSide(f.ok);
-    if (f.ok) { current = { code: f.code, ferro: f }; words(); }
-    else if (raw.trim()) say(/^no Ferro code/.test(f.error) ? 'That doesn\'t look like a share code. It starts with SS1:, or it is the code copied from a find in Ferro.' : 'Couldn\'t read that code (' + f.error + ').');
+  ferroSide(!!share);
+  if (share) {   // a find's code from Ferro: name, description and finder travel inside it
+    try {
+      const f = FerroCode.fromShare(await unpack(share));
+      if (!f.ok) throw new Error(f.error);
+      if (!f.name) { say('This code names no find. In Ferro, save the place as a find, then copy that find\'s code.'); return; }
+      current = { code: FerroCode.PREFIX + share, name: f.name };
+      show(f.id, f.name, f.by ? 'found by ' + f.by : 'no call sign in the code: your GitHub name will be used', FerroCode.facts(f), f.notes);
+      $('go').removeAttribute('aria-disabled'); link();
+    } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
     return;
   }
-  ferroSide(false);
+  if (!m) {
+    if (raw.trim()) say(/SSF1:/.test(raw) ? 'That code is longer than Ferro reads.'
+      : FerroCode.read(raw).ok ? 'These are coordinates without a name. In Ferro, copy the code of a saved find. It starts with SSF1:'
+      : 'That doesn\'t look like a share code. It starts with SS1: or SSF1:');
+    return;
+  }
   try {
-    const pl = await decode(m[0]); const p = pl.p || {};
+    const pl = await unpack(m[0].slice(4)); const p = pl.p || {};
     const missing = COORD.filter(k => !Number.isFinite(p[k]));
     if (missing.length) throw new Error('missing ' + missing.join(', '));
-    current = { code: m[0], pl };
+    current = { code: m[0], name: pl.n || '' };
     show(coordHash({ ...p, ...(pl.v || {}) }), pl.n || 'Untitled', pl.a ? 'found by ' + pl.a : 'no author in the code — your GitHub name will be used', COORD.map(k => [LABEL[k] || k, fmt(p[k])]));
     $('go').removeAttribute('aria-disabled'); link();
   } catch (e) { say('Couldn\'t read that code (' + e.message + ').'); }
 }
 function link() {
   if (!current) return;
-  const f = current.ferro, name = f ? $('name').value.trim() : (current.pl.n || ''), by = f ? $('by').value.trim() : (current.pl.a || '');
-  const q = new URLSearchParams({ template: 'grain.yml', title: 'Grain: ' + (name || 'untitled'), code: current.code, source: $('src').value, name, by });
+  const q = new URLSearchParams({ template: 'grain.yml', title: 'Grain: ' + (current.name || 'untitled'), code: current.code, source: $('src').value });
   $('go').href = `https://github.com/${REPO}/issues/new?${q}`;
 }
 let t; $('code').addEventListener('input', () => { clearTimeout(t); t = setTimeout(check, 250); });
 $('src').addEventListener('change', link);
-$('name').addEventListener('input', words); $('by').addEventListener('input', words);
 const pre = new URLSearchParams(location.search).get('code'); if (pre) { $('code').value = pre; check(); }
 </script>
 </body>

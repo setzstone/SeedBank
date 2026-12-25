@@ -1,5 +1,8 @@
 /* Scale Space Ferro's codes, as SeedBank reads them. One file for the browse page, the submit page and the ingest script.
-   A Ferro code is a run of letter and whole-number pairs, one for each dial, then N (resolution) and Z (seed).
+   A find's share code is "SSF1:" and then base64url of JSON (raw-deflated, or plain where a device cannot compress), with
+   p (the coordinates), v (the look its picture was taken with), n (name), d (description), a (who discovered it). The
+   packing is each caller's own (a browser's DecompressionStream, Node's zlib); this file reads and writes the JSON.
+   The coordinates are a run of letter and whole-number pairs, one for each dial, then N (resolution) and Z (seed).
    The dial list below is copied from Ferro v1.0 (page round 95): key, label, scale in the code, least, most, decimals shown,
    counted by ratios (1) or not (0), and its kind (place: one of the 33 dials that give a find its place; look; view; hidden). */
 (function (root) {
@@ -51,7 +54,7 @@
   ['p','tilt',1000,-1.45,1.45,2,0,'view'],
   ['z','zoom',1000,0.2,10,2,1,'view'],
   ['v','view',1,0,2,0,0,'hidden'],
-  ['w','walls',1,0,3,0,0,'hidden']
+  ['w','backdrop',1,0,3,0,0,'hidden']
   ];
   var SHOWN = 'OrHIJKLDWASCETVMgxtYlqnhbafRyBQPkesodXUjiFGupz';   // the order Ferro's own panels list the dials in
   var FLUIDS = ['ferrofluid', 'mercury', 'gold', 'oil', 'pearl', 'honey', 'glass', 'lava', 'plasma', 'water'];
@@ -118,5 +121,46 @@
     return SHOWN.split('').map(function (k) { return [BY[k][1], fmt(k, g.dials[k])]; });
   }
 
-  root.FerroCode = { read: read, fmt: fmt, facts: facts, all: all, DIALS: DIALS, FLUIDS: FLUIDS, NAME_MAX: 40, BY_MAX: 32 };
+  /* The share code. Text in it is cleaned the way Ferro cleans it: control characters and line ends become a space, runs
+     of white space become one, the ends are trimmed, and it is cut to its limit without splitting a character in two. */
+  var PREFIX = 'SSF1:', NAME_MAX = 40, NOTE_MAX = 140, BY_MAX = 64, B64_MAX = 8000, JSON_MAX = 65536;
+  function clean(s, max) {
+    s = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (s.length > max) { s = s.slice(0, max); if (/[\ud800-\udbff]$/.test(s)) s = s.slice(0, -1); s = s.trim(); }
+    return s;
+  }
+  /* The base64url part of a share code found in pasted text, or '' when there is none or it is longer than Ferro reads. */
+  function shareIn(text) {
+    var m = String(text || '').match(/SSF1:([A-Za-z0-9_-]+)/);
+    return m && m[1].length <= B64_MAX ? m[1] : '';
+  }
+  function look(v) {   // t: taken in the trip; s, b: the showcase's and the trip's backdrop in the fluid's colors
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    var o = { t: v.t ? 1 : 0 };
+    if ('s' in v) o.s = v.s ? 1 : 0;
+    if ('b' in v) o.b = v.b ? 1 : 0;
+    return o;
+  }
+  /* Reads the JSON of a share code. The coordinates must be nothing but a whole Ferro code. */
+  function fromShare(j) {
+    if (!j || typeof j !== 'object' || Array.isArray(j) || typeof j.p !== 'string') return { ok: false, error: 'the code holds no coordinates' };
+    if (!/^(?:[A-Za-z]-?\d+)+$/.test(j.p)) return { ok: false, error: 'the coordinates in the code cannot be read' };
+    var r = read(j.p);
+    if (!r.ok) return r;
+    return { ok: true, p: r.code, dials: r.dials, cells: r.cells, seed: r.seed, id: r.id,
+      name: clean(j.n, NAME_MAX), by: clean(j.a, BY_MAX), notes: clean(j.d, NOTE_MAX), look: look(j.v) };
+  }
+  /* The JSON a share code holds for a grain, keys in the order Ferro writes them. A key with nothing to say is left out. */
+  function toShare(g) {
+    var o = { p: g.p }, v = look(g.look), n = clean(g.name, NAME_MAX), d = clean(g.notes, NOTE_MAX), a = clean(g.by, BY_MAX);
+    if (v) o.v = v;
+    if (n) o.n = n;
+    if (d) o.d = d;
+    if (a) o.a = a;
+    return o;
+  }
+
+  root.FerroCode = { read: read, fmt: fmt, facts: facts, all: all, DIALS: DIALS, FLUIDS: FLUIDS,
+    PREFIX: PREFIX, shareIn: shareIn, fromShare: fromShare, toShare: toShare, clean: clean,
+    NAME_MAX: NAME_MAX, NOTE_MAX: NOTE_MAX, BY_MAX: BY_MAX, JSON_MAX: JSON_MAX };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
