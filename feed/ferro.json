@@ -4,9 +4,34 @@
  "site": "https://setzstone.github.io/SeedBank/",
  "submit": "https://setzstone.github.io/SeedBank/submit.html",
  "receive": "",
- "updated": "2026-12-25T01:35:00Z",
- "count": 1,
+ "updated": "2026-12-25T23:04:08Z",
+ "count": 2,
  "grains": [
+  {
+   "id": "SS-MQD4JY",
+   "slug": "clelia-helix",
+   "name": "Clelia helix",
+   "by": "setz",
+   "notes": "",
+   "tags": [],
+   "planted": "2026-12-25T23:04:08Z",
+   "p": "S1380g60l0q-5n-10h289a47f56b-70x60r61t40e16k40I900y11s200o35d100C510H10000E445T14V-13M7O98R220J2K1L98W461D4986Y0A0B3Q100P100X0U50j100i0F12G7u1882p7z890v0w2N64Z975770400",
+   "v": {
+    "t": 0,
+    "s": 1,
+    "b": 0
+   },
+   "code": "SSF1:BcHJUsJAFAXQX7HuulN1X-f1uEPEeUZQ2YUySjSFaCIiFP_uOTuskDGWMvLNs-VX4ZaFcGFjqjS8Oj8vAjee3156ZS3-Q3mWyD-RzpKfpXsRcuiEp0KSI1X3IDotpLwKNyneW8tzeyGXKT6qlyNN0T9zwMPyTshbIZ84cXwXsuGx2JPwIzHaVdjGxDV_7bXXWQouBCoJgzXyDj0yDTpkMZgjc2-wRMawrdumOljUbbOBQYWMru632P8D",
+   "picture": {
+    "square": "https://setzstone.github.io/SeedBank/img/clelia-helix.sq.jpg",
+    "hero": "https://setzstone.github.io/SeedBank/img/clelia-helix.jpg",
+    "full": "https://setzstone.github.io/SeedBank/img/clelia-helix.full.jpg",
+    "width": 1080,
+    "height": 2160
+   },
+   "page": "https://setzstone.github.io/SeedBank/?g=clelia-helix",
+   "submittedBy": "setzstone"
+  },
   {
    "id": "SS-CL1R6N",
    "slug": "layered-cube",
