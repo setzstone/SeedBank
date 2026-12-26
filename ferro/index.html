@@ -376,7 +376,7 @@ body.lside #pm,body.rside #cfg{visibility:visible}
 #axl .pnl{margin:4px 8px 6px;min-width:270px;max-width:calc(100vw - 32px)}
 #axl .pnl span{display:inline;height:auto;line-height:inherit;padding:0;font-size:inherit;letter-spacing:inherit;cursor:auto;white-space:normal}
 #axl .pnl .sk{width:100%;min-height:44px;flex:none;gap:12px;padding:6px 14px;text-align:left}
-#axl .pnl .row{display:flex;gap:8px}#axl .pnl .row .sk{flex:1;justify-content:center;gap:8px;padding:6px 8px}
+#axl #ssb{color:var(--ac)}#axl .pnl .row{display:flex;gap:8px}#axl .pnl .row .sk{flex:1;justify-content:center;gap:8px;padding:6px 8px}
 #axl .pnl .code{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;color:#c9ced8;background:#0b0c0e;border-radius:8px;padding:8px 10px;max-height:5.8em;overflow-y:auto;box-shadow:inset 0 1px 3px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.05)}
 #shh{display:none}
 /* a section's name sits on its own icons, the line above it parting it from the section before (a line under a name read as a row with nothing in it) */
@@ -644,6 +644,7 @@ body.bank #toast,body.cam #toast{z-index:16}
 .rl *{touch-action:pan-x!important}
 .rl .ctl{position:sticky;left:0;z-index:1;background:#0c0e13;line-height:34px}
 .th.ctl span{background:none}
+.rl .shr{width:92px;border:1px solid var(--ac);color:var(--ac)}.rl .shr span{color:var(--ac)}
 .rl .nw:before{content:'';position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px rgba(0,0,0,.6)}
 /* on a screen held sideways: the picture at the left, the words at the right, and no strip */
 @media (orientation:landscape) and (max-height:520px){.dk{--cw:min(calc(100vw - 80px),640px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}.bkc{flex-direction:row}.pt{width:324px;justify-content:center;box-sizing:border-box}.pt h3{font-size:min(20px,calc(292px/var(--n)/.605))}.rl .th[data-i]{display:none}.rl{position:absolute;right:52px;top:0;padding:0}.rl .ctl{width:46px;height:46px}}
@@ -723,7 +724,7 @@ body.cam #toast{bottom:122px!important}
 <div id="pm" class="drw" aria-hidden="true" role="dialog" aria-modal="true" aria-label="menu"><button class="dx" id="pmx" aria-label="close the menu"></button><div class="pnl"><button class="sk" id="pmb"></button><button class="sk" id="pmm"></button></div><div class="pnl"><button class="sk" id="ptu"></button><button class="sk" id="phl"></button></div><div class="pnl"><button class="sk" id="ph"></button><button class="sk" id="prs"></button></div><div class="pnl"><button class="sk" id="pac" aria-expanded="false"></button><div id="acc" hidden><div id="acsv" aria-label="saturation and value"><i></i></div><div id="ach" aria-label="hue"><i></i></div><button id="acr">back to blue</button></div></div><div class="pnl ext links"><a class="sk" href="https://setzstone.itch.io/cymatist" target="_blank" rel="noopener"><i class="mi" data-i="cym"></i><span><b>Scale Space Cymatist</b><small>cymatics tools · itch.io</small></span></a><a class="sk" href="https://setzstone.itch.io/scale-space" target="_blank" rel="noopener"><i class="mi" data-i="astro"></i><span><b>Scale Space</b><small>early access · itch.io</small></span></a><a class="sk" href="https://www.reddit.com/r/ScaleSpace/" target="_blank" rel="noopener"><i class="mi" data-i="chat"></i><span><b>r/scalespace</b><small>official subreddit</small></span></a></div><div class="pnl"><button class="sk" id="pti"></button><button class="sk" id="pq"></button><p id="px" hidden>you can close this tab now</p></div></div>
 <div id="cfg" class="drw" aria-hidden="true" role="dialog" aria-modal="true" aria-label="settings"><button class="dx" id="cfx" aria-label="close the settings"></button><div class="pnl"><button class="sk skn" id="psk" data-skin="classic" aria-expanded="false" aria-controls="skl"></button><div id="skl" hidden></div></div><div class="pnl"><p class="pl">simulation</p><div class="g" id="cg2"></div></div><div class="pnl"><p class="pl">UI</p><div class="g" id="cg3"></div></div></div>
 <div id="axl" hidden><div role="menu" aria-label="options"></div></div>
-<div id="shh" hidden><div id="mpk"><div id="mpsv" aria-label="saturation and value"><i></i></div><div id="mph" aria-label="hue"><i></i></div><button id="mpr">back to gray</button></div><div class="pnl" id="shp"><p class="pl">share this place <span id="scn"></span></p><div class="code" id="sbx"></div><div class="row"><button class="sk" id="scp"></button><button class="sk" id="ssv"></button></div><textarea id="sin" rows="2" placeholder="paste a code or finds" aria-label="a code or finds to load"></textarea><button class="sk" id="sld"></button><p id="sms" hidden></p><button class="sk" id="pcm"></button></div></div>
+<div id="shh" hidden><div id="mpk"><div id="mpsv" aria-label="saturation and value"><i></i></div><div id="mph" aria-label="hue"><i></i></div><button id="mpr">back to gray</button></div><div class="pnl" id="shp"><p class="pl">share this place <span id="scn"></span></p><div class="code" id="sbx"></div><div class="row"><button class="sk" id="scp"></button><button class="sk" id="ssh"></button><button class="sk" id="ssv"></button></div><button class="sk" id="ssb"></button><textarea id="sin" rows="2" placeholder="paste a code or finds" aria-label="a code or finds to load"></textarea><button class="sk" id="sld"></button><p id="sms" hidden></p><button class="sk" id="pcm"></button></div></div>
 <div id="scr">
 <div id="stage">
   <canvas id="glc" role="img" aria-label="A colored form floating in the dark, shaped by six unseen walls around it"></canvas>
@@ -794,10 +795,10 @@ body.cam #toast{bottom:122px!important}
     <p><b>Claude's finds</b> came with this build. They cannot be changed, but <b>keep a copy</b> puts one among yours. A find keeps its seed along with its dials, so on the same kind of browser it grows into the same form each time it is opened; <b>reseed</b> in the menu (or the space key) shows what else that place can grow. What is saved is the place, not the road to it: a form that depended on how you steered there can come back different. Your own finds are kept in this browser and nowhere else, so <b>copy my finds</b> in the menu gives all of them as text to keep somewhere safe; paste that text into the menu's box and press load to bring them back.</p>
     <p><b>Theme</b>, at the top of the settings (the gear, top right), dresses the panels and keys in one of the looks made for Ferro, most of them metals: <b>classic</b>, <b>chrome</b>, <b>brushed steel</b>, <b>damascus</b>, <b>magnetite</b>, <b>anodized titanium</b>, <b>bismuth</b>, <b>oil slick</b>, <b>copper coil</b>, <b>rose gold</b> and <b>gold leaf</b>. A tap on it opens the list, each row dressed as its theme. A theme brings its own accent color; you can still change it under accent color in the menu, and its back to button returns to the theme's. The theme is kept on this device.</p>
     <h3>Morphospace</h3>
-    <p>Every find is also a place on a map: the <b>morphospace</b>, a sphere with a magnet for each dial but rule, where a find sits as its dials pull it. The key at the top right, beside the gear, goes there, and so does zooming out: keep pinching out and a circle closes in round the form: you were inside its orb, and the map is all round it. On the map a drag turns it and a pinch zooms; a double tap on empty space switches the drag between turning and panning. A tap on an orb chooses it and flies in close: the find itself comes up in its orb, small and running, and a tap away shuts it down again. A pinch or a wheel zooms and chooses nothing. The readout by the chosen orb shows who found the find and when it was saved, its <b>description</b> (a tap on that line writes one, 140 characters at most), its folder, fluid, background and rule, and its code, with <b>copy</b> beside it; it carries its <b>tags</b>: <b>+ tag</b> adds one, a tap on a tag takes it off. A find you save carries your <b>call sign</b>: it is asked for the first time Ferro starts, the settings keep it, and a tap on it in the readout changes it. Along its foot, <b>visit</b> goes into the find, and a find of your own has <b>rename</b> and <b>delete</b>, which asks first. A find just saved opens with its name selected, ready to type over. A drag moves the readout, and it stays where it is put for every find. A tap on the chosen orb, or zooming in on it, goes into it too: its picture grows and blurs, and the find itself comes up behind it, grown afresh from its own seed. Where you are is ringed in dashes; while it is no find yet its orb is fuzzy, and its readout offers <b>save</b>. A place saved sets hard in a small burst of light, and saving from the strip flies out to the map to show it. The view key on the map has two tabs. <b>data</b>: which <b>folders</b> show, as many as you like, and the <b>rule</b> switch, which keeps to the finds that have a rule, or to those of one rule; the <b>tag</b> switch does the same by tag. <b>visuals</b>: how a find is drawn (in dark glass, flat, in clear glass, as a star, or with no glass: the form alone), the labels and lines, and what is behind the map: its own sky, paper (in a color of your own under <b>paper color</b>; what is drawn on it turns light gray on a dark one), or one of the form's own backdrops (the showcase and the trip move there as they do behind the form). While the map rests untouched, each find's picture is taken again from the form itself, sharper and with nothing behind it; a touch stops that at once. Shown as stars, a star that holds several finds opens at a tap: its finds stand round it, each a tap away. While the map shows, the form rests, and the song goes on, muffled.</p>
+    <p>Every find is also a place on a map: the <b>morphospace</b>, a sphere with a magnet for each dial but rule, where a find sits as its dials pull it. The key at the top right, beside the gear, goes there, and so does zooming out: keep pinching out and a circle closes in round the form: you were inside its orb, and the map is all round it. On the map a drag turns it and a pinch zooms; a double tap on empty space switches the drag between turning and panning. A tap on an orb chooses it and flies in close: the find itself comes up in its orb, small and running, and a tap away shuts it down again. A pinch or a wheel zooms and chooses nothing. The readout by the chosen orb shows who found the find and when it was saved, its <b>description</b> (a tap on that line writes one, 140 characters at most), its folder, fluid, background and rule, and its code, with <b>copy</b> and <b>share</b> beside it; it carries its <b>tags</b>: <b>+ tag</b> adds one, a tap on a tag takes it off. A find you save carries your <b>call sign</b>: it is asked for the first time Ferro starts, the settings keep it, and a tap on it in the readout changes it. Along its foot, <b>visit</b> goes into the find, and a find of your own has <b>share on SeedBank</b> and <b>delete</b>, which asks first. A tap on its name renames it. A find just saved opens with its name selected, ready to type over. A drag moves the readout, and it stays where it is put for every find. A tap on the chosen orb, or zooming in on it, goes into it too: its picture grows and blurs, and the find itself comes up behind it, grown afresh from its own seed. Where you are is ringed in dashes; while it is no find yet its orb is fuzzy, and its readout offers <b>save</b>. A place saved sets hard in a small burst of light, and saving from the strip flies out to the map to show it. The view key on the map has two tabs. <b>data</b>: which <b>folders</b> show, as many as you like, and the <b>rule</b> switch, which keeps to the finds that have a rule, or to those of one rule; the <b>tag</b> switch does the same by tag. <b>visuals</b>: how a find is drawn (in dark glass, flat, in clear glass, as a star, or with no glass: the form alone), the labels and lines, and what is behind the map: its own sky, paper (in a color of your own under <b>paper color</b>; what is drawn on it turns light gray on a dark one), or one of the form's own backdrops (the showcase and the trip move there as they do behind the form). While the map rests untouched, each find's picture is taken again from the form itself, sharper and with nothing behind it; a touch stops that at once. Shown as stars, a star that holds several finds opens at a tap: its finds stand round it, each a tap away. While the map shows, the form rests, and the song goes on, muffled.</p>
     <h3>SeedBank and scale mail</h3>
     <p>The <b>SeedBank</b> is a public collection of finds from the Scale Space community. It opens from the menu. Ferro asks once before it goes online for it, and <b>SeedBank online</b> in the settings switches that off and on; the last list fetched is kept, so it can be browsed with no connection. Flip through the discoveries, or tap one in the strip under them. <b>visit</b> goes to the place, <b>on the map</b> shows where it sits on the morphospace, and <b>keep</b> puts a copy in your finds under its finder's name. On the strip and the morphospace the discoveries are a folder of their own.</p>
-    <p><b>share</b> sends a find of yours: it is in the find's readout on the morphospace, on its card on the strip, and at the left end of the SeedBank's own strip. Ferro goes to the find and takes its picture; check the picture, the name and the description, and send it. <b>retake</b> opens the camera, to turn the view and frame the picture yourself. Every find is looked over before it shows in the SeedBank.</p>
+    <p><b>share on SeedBank</b> sends a find of yours: it is in the find's readout on the morphospace, in the share panel (for the place you are at) and on the find's card on the strip, and <b>share a find</b> stands at the left end of the SeedBank's own strip. Ferro goes to the find and takes its picture; check the picture, the name and the description, and send it. <b>retake</b> opens the camera, to turn the view and frame the picture yourself. Every find is looked over before it shows in the SeedBank.</p>
     <p><b>Scale mail</b>, beside the SeedBank, holds news from it: new discoveries, and word when a find of yours has been added. A dot on the menu key says there is mail to read. A mail stays until you archive it.</p>
     <h3>Sound</h3>
     <p>The sound is Ferro's own (round 52): ten pieces, each made for a mood and moved by the walls, chosen in the audio menu (the note) under <b>sonify</b>, its source; off, the first source, turns all sound off, and the volume, a bar to drag, sits at the menu's top. It begins on the title over the ambient, unless you turned the sound off last time. The <b>ambient</b> is Intunist's soundscapes, made here from a seed: the <b>ocean</b> unless you choose <b>crickets</b>, <b>rain</b>, a <b>stream</b>, <b>wind</b>, a <b>fire</b> or none; it plays under the music and apart from what moves the form, so it never makes the form pulse. The pieces, from the calmest: <b>lull</b>, a music box over a soft pad, to rest; <b>nebula</b>, deep space, dark and wide, with glass bells and the wind; <b>focus</b>, a lazy backbeat under an electric piano, to think and make; <b>polaroid</b>, the same warmth on an old tape, wobbling and crackling, for the past; <b>longing</b>, a piano and a flute in a minor key, yearning; <b>voyager</b>, a sparkling arpeggio over a pulsing bass, to explore; <b>oracle</b>, a handpan, a breathy flute and frame drums in an old eastern mode, mystical; <b>groove</b>, a funky backbeat and bass, and after a while a flute with a tune of its own that comes and goes; <b>ascent</b>, a piano climbing over a four-on-the-floor beat and strings, to lift you; and <b>titan</b>, taiko drums, a choir and strings, epic. Each piece has a tune of its own that comes in after a little while, plays twice, rests, and comes round on another instrument each time: a triangle's ding, a bell, a piano, the electric piano or the flute. The walls move each one: how lively they are sets the pace and how busy the drums, bells and arpeggios; how still, how much room; their level, the bass; how wide their range, how the flute phrases; and where the pair you are steering stands in its two ranges, the octave the tunes sit in and the brightness, so steering plays it. With sonify, <b>resonate</b> (below) lets its music swell the form.</p>
@@ -3461,7 +3462,7 @@ const SBREC=u=>typeof u==='string'&&u.length<200&&/^https:\/\/[a-z0-9-]+(\.[a-z0
 /* one discovery of the list, or null where it does not hold what a find needs. Kept short: these are what is written to the device */
 function SBONE(r){if(!r||typeof r!=='object')return null;const i=typeof r.id==='string'&&/^SS-[A-Z0-9]{1,8}$/.test(r.id)?r.id:'',n=SSTX(r.name,40),c=typeof r.p==='string'&&r.p.length<=400&&/^(?:[A-Za-z]-?\d+){2,}$/.test(r.p)?r.p:'',t=SBTIME(r.planted);
   if(!i||!n||!c||!t)return null;const o={i,n,c,t},b=SSTX(r.by,64),d=SBNOTE(r.notes,1200),w=SSLOOK(r.v),q=r.picture&&typeof r.picture==='object'?r.picture:{},sq=SBADR(q.square),he=SBADR(q.hero),pg=SBADR(r.page);
-  if(b)o.b=b;if(d)o.d=d;if(w)o.w=w;if(sq)o.q=sq;if(he)o.h=he;if(pg)o.p=pg;return o;}
+  if(b)o.b=b;if(d)o.d=d;if(w)o.w=w;if(sq)o.q=sq;if(he)o.h=he;if(pg)o.p=pg;if(Array.isArray(r.filled)){const u=['notes','by'].filter(k=>r.filled.includes(k));if(u.length)o.u=u;}return o;}   // (r99) u: what the SeedBank wrote itself, the code having had none
 /* the list as fetched: its discoveries, newest first, one for each id. Throws where it is no list of Ferro finds; 'newer' where its
    numbering says a key has changed its meaning since this build */
 function SBREAD(txt){const j=JSON.parse(txt);if(!j||typeof j!=='object'||!Array.isArray(j.grains))throw new Error('no list');if(+j.feed!==1)throw new Error('newer');
@@ -3473,7 +3474,7 @@ const SBO=g=>({id:'s:'+g.i,n:g.n,c:g.c,t:Date.parse(g.t),f:SBN,th:SBTH.get(g.i)|
 function SBMAKE(){SBF=SBL.g.map(SBO);}
 const SBSV=()=>{try{localStorage.setItem(SBKEEP,JSON.stringify(SBL));}catch(_){}};
 try{const s=JSON.parse(localStorage.getItem(SBKEEP)||'null');if(s&&typeof s==='object'&&Array.isArray(s.g)){SBL={up:SBTIME(s.up),at:+s.at||0,sn:SBTIME(s.sn),sub:SBADR(s.sub),rec:SBREC(s.rec),
-  g:s.g.map(r=>r&&SBONE({id:r.i,name:r.n,p:r.c,planted:r.t,by:r.b,notes:r.d,v:r.w,picture:{square:r.q,hero:r.h},page:r.p})).filter(Boolean).slice(0,SBMAX)};SBMAKE();}}catch(_){}
+  g:s.g.map(r=>r&&SBONE({id:r.i,name:r.n,p:r.c,planted:r.t,by:r.b,notes:r.d,v:r.w,picture:{square:r.q,hero:r.h},page:r.p,filled:r.u})).filter(Boolean).slice(0,SBMAX)};SBMAKE();}}catch(_){}
 /* is a find one of your own to share: in a folder of yours, not kept from the SeedBank, and found by you by the map's own rule */
 const SBMINE=f=>!!f&&!f.ro&&!f.sb&&!!f.c&&(!MS||!MS.whoOf||MS.whoOf(f.id)[1]);
 const ROF=n=>n===CFN||n===BKN||n===SBN;   // the folders that hold no finds of yours
@@ -3581,14 +3582,21 @@ $('csx').innerHTML='<b>cancel</b>';$('cso').innerHTML='<b>ok</b>';
 $('csx').onclick=()=>{if(!CSARM())return;VBZ(5);CSSHUT(0);};$('cso').onclick=()=>{if(!CSARM())return;VBZ(6);CSSHUT(1);};
 $('csi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();CSSHUT(1);}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();CSSHUT(0);}});
 $('csd').addEventListener('click',e=>{if(e.target===$('csd')&&!CSOPEN.first&&CSARM())CSSHUT(0);});   // (a tap beside the box puts it away; not the first time, when a stray tap would skip the question for good)
-function SAVE(){if(MS&&MS.up)MS.atHere();else if(GL)GLSTOP();   // (r95) a glide still under way is stopped before the place is taken, as the map stops it a moment later: see r95x.py   // (r89) on the map a preview may have the form at another find: 'this place' is where you are
+function SAVE(q){if(MS&&MS.up)MS.atHere();else if(GL)GLSTOP();   // (r95) a glide still under way is stopped before the place is taken, as the map stops it a moment later: see r95x.py   // (r89) on the map a preview may have the form at another find: 'this place' is where you are
   let n=1;for(const f of FD){const m=/^find (\d+)$/.exec(f.n);if(m)n=Math.max(n,+m[1]+1);}
   const f={id:'f'+Date.now().toString(36),n:'find '+n,c:enc(),t:Date.now(),f:ROF(FCUR)?MYF:FCUR,th:'',w:FWATCH()};if(CTL.cs)f.by=CTL.cs;   // (r94) found by you, under your call sign
   FD.unshift(f);FCUR=f.f;FTH=f;FSEL=f.id;if(MS&&MS.up)FTH=null;else if(V.paused){draw();THUMB();}
+  if(q===1){FSV();GSV();GAL();ACT(null);gal.scrollLeft=0;return f;}
   FSV();GSV();GAL();ACT(null);gal.scrollLeft=0;if(MS&&MS.saved(f))toast('saved in '+f.f);else toast('saved in '+f.f+' · hold it to name it');
 }
-function OPENF(id){const f=FIND(id);if(!f)return;NAV();
-  if(!GLTO(f.c,{done:()=>{if(!f.th&&!f.ro)FWAIT={f,at:frameN+120};if(OPNM&&OPNM.f===f){NAMEW(f.n,null,4500);OPNM=null;}}})){toast('that find has no coordinates');return;}   // (a find without a picture has one taken once the glide is there)
+/* (r99) a place as its coordinates put it, every dial said, but for those in no (the view's, say): older codes leave some out */
+function STAND(c,no){const t=TGT(c);return t?Object.keys(HS).filter(k=>!no.includes(k)).map(k=>k+Math.round(t.P[k]*HS[k])).join('')+'|'+(t.z||SEED):'';}
+/* does the form stand at this place, however it is looked at (turn, tilt, zoom, view, background) */
+const ATC=c=>!GL&&!(MS&&MS.up)&&STAND(c,'upzvw')===STAND(enc(),'upzvw');
+function PICF(f){if(!ATC(f.c)){OPENF(f.id,1);if(!GL)FWAIT={f,at:frameN+120,pic:1};return;}
+  const own=/N\d+Z\d+$/.exec(f.c);f.c=own?enc().replace(/N\d+Z\d+$/,own[0]):enc();FTH=f;if(V.paused){draw();THUMB();}toast('picture taken');}
+function OPENF(id,pic){const f=FIND(id);if(!f)return;NAV();
+  if(!GLTO(f.c,{done:()=>{if((!f.th||pic)&&!f.ro)FWAIT={f,at:frameN+120,pic};if(OPNM&&OPNM.f===f){NAMEW(f.n,null,4500);OPNM=null;}}})){toast('that find has no coordinates');return;}   // (a find without a picture has one taken once the glide is there)
   FLOOK(f);FSEL=id;ACT(null);GAL();
   OPNM={f};if(!GL){OPNM=null;NAMEW(f.n,null,4500);}}   // (round 34, as setz asked: no note on the way and no undo on arriving; the find's name, once its form is there)
 const FBT=(label,fn)=>{const b=document.createElement('button');b.className='pill sm';b.textContent=label;b.addEventListener('click',fn);return b;};
@@ -3615,7 +3623,7 @@ function ACT(id){const f=FIND(id),a=$('fact'),box=$('fbtn');
   if(!f){a.hidden=true;toastPlace();return;}
   $('fcap').textContent=f.n+' · '+(SBID(f.id)?(f.by?'discovered by '+f.by+' \u00b7 ':'')+'added '+SBDAY(f.t):f.ro?'came with this build':new Date(f.t).toLocaleDateString())+' · '+f.f;box.textContent='';SSENC(SHOF(f)).catch(()=>{});
   if(f.ro)box.append(FBT('keep a copy',()=>{FCUR=MYF;GSV();ACT(null);KEEPF(f);GAL();}),FBT('copy code',()=>SSCOPY(SHOF(f))),FBT('begin tour',()=>TOURAT(f)),NMT());
-  else box.append(FBT('name',()=>ASK(f,'n')),FBT('folder',()=>ASK(f,'f')),FBT('picture',()=>{if(enc()!==f.c&&!go(f.c))return;FTH=f;if(V.paused){draw();THUMB();}toast('picture taken')}),TRPB(f),FBT('copy code',()=>SSCOPY(SHOF(f))),...(SBMINE(f)?[FBT('share',()=>SBSHARE(f.id))]:[]),FBT('delete',()=>DEL(f)),FBT('begin tour',()=>TOURAT(f)),NMT());
+  else box.append(FBT('name',()=>ASK(f,'n')),FBT('folder',()=>ASK(f,'f')),FBT('picture',()=>PICF(f)),TRPB(f),FBT('copy code',()=>SSCOPY(SHOF(f))),...(SSHAS()?[FBT('share',()=>SSHARE(SHOF(f)))]:[]),...(SBMINE(f)?[FBT('share on SeedBank',()=>SBSHARE(f.id))]:[]),FBT('delete',()=>DEL(f)),FBT('begin tour',()=>TOURAT(f)),NMT());
   a.hidden=false;toastPlace();}
 /* (r94, setz: 'we should select the text immediately') a text box opened ready to type in: with what it holds selected, so typing takes its
    place (sel 1), or just with the cursor in it (sel 0). The focus and the selection are set at once and again over the next half second,
@@ -3762,7 +3770,7 @@ $('mnb').onclick=()=>PZ===1?DRX():DRW(1);$('tnb').onclick=()=>PZ===2?DRX():DRW(2
   for(const el of [pm,cfg,cat]){el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);}
   addEventListener('click',e=>{if(e.timeStamp-MDT<350){e.stopPropagation();e.preventDefault();}},true);})();   // (the tap that closed a menu opens nothing under it)
 /* what the menu's keys say: a picture and a word, as Intunist's */
-for(const[id,ic,t]of[['ptu','tour','guide'],['phl','help','how to read it'],['ph','home','return home'],['prs','reset','reseed'],['scp','copy','copy'],['ssv','save','save .txt'],['sld','load','load'],['pcm','mark','copy my finds'],['pti','exit','return to title'],['pq','x','quit']])$(id).innerHTML=SV(ic)+'<b>'+t+'</b>';
+for(const[id,ic,t]of[['ptu','tour','guide'],['phl','help','how to read it'],['ph','home','return home'],['prs','reset','reseed'],['scp','copy','copy'],['ssh','share','share'],['ssb','sprout','share on SeedBank'],['ssv','save','save'],['sld','load','load'],['pcm','mark','copy my finds'],['pti','exit','return to title'],['pq','x','quit']])$(id).innerHTML=SV(ic)+'<b>'+t+'</b>';
 $('pac').innerHTML=SV('palette')+'<b>accent color</b><i class="sw"></i>';
 /* (v1.0) the accent color, as Nano's (setz): the page's one highlight color, kept as hue, saturation and value on this device; gold
    unless another is picked. Dragged on the square for saturation and value, on the bar for hue, it shows at once, and is kept when let go */
@@ -3844,6 +3852,8 @@ $('pq').onclick=()=>{if(window.FerroShell){FerroShell.quit();return;}window.clos
 function CPY(s,what){const fb=()=>{let ok=false;try{const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(_){}toast(ok?what+' copied':'select the text in the menu and copy it');};
   try{navigator.clipboard.writeText(s).then(()=>toast(what+' copied'),fb);}catch(_){fb();}}
 $('scp').onclick=()=>{SHR();SSCOPY(SSAT());};
+$('ssh').onclick=()=>{SHR();SSHARE(SSAT());};$('ssh').hidden=!SSHAS();$('ssv').setAttribute('aria-label','save as a text file');   // (r99) see SSHARE
+$('ssb').onclick=()=>{VBZ(6);SBHERE();};
 /* save .txt: inside Claude through the viewer's downloads (it asks the viewer first, who may say no); as a plain file, a download link */
 let DLS=null;const INV=!!(window.claude&&window.claude.use);
 if(INV){try{window.claude.use('downloads').then(d=>{DLS=d;if(!d)$('ssv').hidden=true;},()=>{$('ssv').hidden=true;});}catch(_){$('ssv').hidden=true;}}
@@ -5126,7 +5136,7 @@ function loop(t){
     pulse(fdt);level();show(RESW()*GRAD*1.5);viewStep();draw();   // at full pulse the surface moves out by at most about a third of a cell (round 40: resonate's swell, see RESW; round 41: up to a cell and a half and more, as the strength is)
     {const d=performance.now()-tn;if(gv!==glVN)UPM+=(d-UPM)*.25;else NPM+=(d-NPM)*.1;}
     cpuMs+=(performance.now()-t0-cpuMs)*.1;
-    if(FWAIT&&frameN>=FWAIT.at){FTH=FWAIT.f;FWAIT=null;}if(FTH)THUMB();
+    if(FWAIT&&frameN>=FWAIT.at){const q=FWAIT;FWAIT=null;if(ATC(q.f.c)){FTH=q.f;if(q.pic)toast('picture taken');}}if(FTH)THUMB();   // (r99: only while the form still stands there)
     if(SP&&CUR&&AC.state==='running'&&frameN%2===0){hearLS();CUR.up(LS);}   // the sound hears from the walls about thirty times a second, as Nano's does
     /* keeping pace: the picture's resolution follows the frame rate (glPace); the walls get coarser only if the physics itself is too
        slow, and only until the cell count is set by hand. */
@@ -5844,7 +5854,7 @@ function detail(si){const c=CO;if(!c)return;if(c.out>=.14){CO=null;return;}
     if(!rn){const room=Math.max(40,w-44);let px=15;g.font='700 15px '+COF;LS(.6);while(px>11&&g.measureText(f.n).width>room){px--;g.font='700 '+px+'px '+COF;LS(px>=14?.6:.3);}
     const nm=fit(f.n,room),cw=g.measureText('MMMMMMMMMM').width/10;
     const n=nm.length,st=Math.min(.02,.3/Math.max(1,n)),t0=.14;g.globalAlpha=K;
-    if(T>=t0+st*n+.1){g.fillStyle='#fff';g.fillText(nm,x0+30,y0+25);}
+    if(T>=t0+st*n+.1){g.fillStyle='#fff';if(!rn){g.fillText(nm,x0+30,y0+25);const el=ask?null:key('rn');if(el){const nw=g.measureText(nm).width;g.globalAlpha=.5*K;g.fillRect(x0+30,y0+28.5,nw,1);g.globalAlpha=K;c.hit.push({x:x0+8,y:y0+3,w:Math.min(w-16,Math.max(nw+34,96)),h:26,el});}}}
     else for(let i=0;i<n;i++){const tr=t0+st*i;if(T<tr-.06||nm[i]===' ')continue;const done=T>=tr+.1;g.fillStyle=done?'#fff':AC;g.globalAlpha=K*(done?1:.75);
       g.fillText(done?nm[i]:COGL[(i*7+((T*34)|0)*13)%COGL.length],x0+30+i*cw,y0+25);}}}
   /* 2. who found it, at the left (the words in the accent, the name in white, as Cymatist's line), and when, at the right. A long name gives
@@ -5888,8 +5898,9 @@ function detail(si){const c=CO;if(!c)return;if(c.out>=.14){CO=null;return;}
     for(let i=0;i<tb.length;i++){const a=ez((T-.46-.035*(i+(add?1:0)))/.16);chip(tb[i],x-8*(1-a),y0+158.5,a,25);if(x+ws[i]>xa&&x<xb)c.hit.push({x:Math.max(xa,x-3),y:y0+155.5,w:Math.min(xb,x+ws[i]+3)-Math.max(xa,x-3),h:31,el:tb[i]});x+=ws[i]+6;}
     g.restore();}
   hair(y0+186.5,ez((T-.5)/.2));
-  /* 6. its keys, along the foot: rename at the left; at the right the find's own (delete in red, or save) and visit, the main key */
-  {KF();const L=kb.filter(e=>e.dataset.k==='rn'||e.dataset.k==='kp'),R=kb.filter(e=>!['rn','kp','cp','sh','cs','ds'].includes(e.dataset.k)),y=y0+191.5;let x=x0+12,i=0;
+  /* 6. its keys, along the foot: share on SeedBank (or keep, on a find that is not yours) at the left; at the right the find's own (delete in red, or save) and visit, the main key */
+  {KF();const L=kb.filter(e=>e.dataset.k==='sb'||e.dataset.k==='kp'),R=kb.filter(e=>!['rn','sb','kp','cp','sh','cs','ds'].includes(e.dataset.k)),y=y0+191.5;let x=x0+12,i=0;
+    if([...L,...R].reduce((q,el)=>q+kw(el)+6,-6)>w-24){g.font='11px '+COF;LS(0);}   // (r99: on the narrowest phones the foot's words are set a size smaller)
     for(const el of L){const bw=kw(el);chip(el,x,y,ez((T-.5-.04*i++)/.18));c.hit.push({x:x-3,y:y0+187,w:bw+6,h:39,el});x+=bw+6;}
     x=x0+w-12-R.reduce((q,el)=>q+kw(el)+6,-6);
     for(const el of R){const bw=kw(el);chip(el,x,y,ez((T-.5-.04*i++)/.18));c.hit.push({x:x-3,y:y0+187,w:bw+6,h:39,el});x+=bw+6;}}
@@ -5967,12 +5978,13 @@ let AQT=0;
 function acts(f,ask){const b=$('mcb');b.textContent='';clearTimeout(AQT);dirty=true;if(!f)return;
   const pill=(k,t,lab,fn,cl)=>{const s=document.createElement('button');s.className='pill sm'+(cl?' '+cl:'');s.dataset.k=k;s.textContent=t;s.setAttribute('aria-label',lab);s.addEventListener('click',fn);b.append(s);};
   pill('cp','copy','copy the code of '+f.n,()=>{VBZ(5);const so=shareOf(f);if(so)SSCOPY(so);},'qt');   // (r96) the share code: the place, its look, and the find's name, finder and description
-  if(f!==HERE&&!f.ro&&SBMINE(FIND(f.id)))pill('sh','share','share '+f.n+' with the SeedBank',()=>{VBZ(6);SBSHARE(f.id);},'qt');   // (r97)
+  if(SSHAS())pill('sh','share','share the code of '+f.n,()=>{VBZ(5);const so=shareOf(f);if(so)SSHARE(so);},'qt');   // (r99) the device's own share dialogue, with the code in it
   if(f!==HERE&&!SBID(f.id))pill('ds',CDF.d?'description':'+ description',(CDF.d?'change the description of ':'describe ')+f.n,()=>{VBZ(5);desc(f,1);},'qt');   // (r96) on the description's own line, see detail   // (beside the code; Ferro's own copy, with its note)
   if(CDF.cs&&typeof CSOPEN==='function')pill('cs','call sign','change your call sign',()=>{VBZ(5);CSOPEN();},'qt');   // (r94) on the name itself, see detail
   if(ask&&f!==HERE&&!f.ro){pill('own','cancel','keep '+f.n,()=>{VBZ(5);acts(f);},'qt');pill('del','delete','delete '+f.n,()=>{VBZ(10);del(f);},'dng on');AQT=setTimeout(()=>{if(CHO===f)acts(f);},5000);return;}   // (cancel stands where delete was pressed, so a second tap there keeps the find)
   if(f.ro)pill('kp','keep','keep a copy of '+f.n+' in '+MYF,()=>{VBZ(6);KEEPF(FIND(f.id));},'qt');   // (r97) as keep a copy on the strip
-  if(f!==HERE&&!f.ro)pill('rn','rename','rename '+f.n,()=>{VBZ(5);ren(f,1);},'qt');
+  if(f!==HERE&&!f.ro)pill('rn','rename','rename '+f.n,()=>{VBZ(5);ren(f,1);},'qt');   // (r99) on the name itself, see detail
+  if(f!==HERE&&!f.ro&&SBMINE(FIND(f.id)))pill('sb','share on SeedBank','share '+f.n+' on SeedBank',()=>{VBZ(6);SBSHARE(f.id,'ms');},'ac');   // (r99)
   if(f===HERE)pill('own','save','save this place as a find',()=>{VBZ(6);SAVE();},'ac');
   else if(!f.ro)pill('own','delete','delete '+f.n,()=>{VBZ(6);ren(f);acts(f,1);},'dng');
   pill('go','visit','visit '+f.n,()=>{VBZ(6);flyIn(f);},'pri');}   // (r93) always visit, the main key, last and at the right
@@ -6553,9 +6565,16 @@ const SBWHEN=t=>{try{const d=new Date(t),n=new Date();if(d.toDateString()===n.to
 const SBWIDE=s=>{let n=0;for(const c of s)n+=c.codePointAt(0)>0x2E7F?2:1;return n;};
 /* what a place is, from its coordinates and look: its fluid, its background, its rule, as the find detail says them */
 function SBFACT(f){let fl='\u2014',bg='\u2014',ru='none';try{const Q=TGT(f.c).P;fl=(FLUIDS[Q.X]||{}).n||fl;bg=VNAME[Q.v===1?4:Q.v===2?5:f.w&&f.w.t&&(Q.w|0)===2?6:[3,0,1,2][Q.w|0]]||bg;ru=Q.A?String(Q.A|0):'none';}catch(_){}return[['fluid',fl],['background',bg],['rule',ru]];}
-/* one place for finding out that two finds are the same discovery: the same spot on the map, resolution and seed (the SeedBank's own rule) */
+/* the same spot on the map, resolution and seed, whatever fluid or look stands there: for telling that a discovery that came is a find of yours */
 const SBKEY=c=>{const k=MS&&MS.pkey?MS.pkey(c):'',m=/N(\d+)Z(\d+)$/.exec(c||'');return k&&m?k+'|'+m[1]+'|'+m[2]:'';};
-const SBHAS=c=>{const k=SBKEY(c);return k?SBF.find(f=>SBKEY(f.c)===k)||null:null;};
+/* (r99, setz: 'if anything whatsoever is different from the first one, it's a new one. If it's an exact duplicate, we should inform the user that
+   it's already been submitted successfully') the discovery whose share code would say all that this find's says: place, fluid, view, cells,
+   seed (c, the coordinates it is, or was, shared with), look, name, description, finder. The SeedBank goes by the same rule (ferro-feed.md,
+   3d). What it filled in itself, the code having had none, matches only a find that has none */
+const SBSAME=(f,c,w)=>{const q=SSPAY({c,w,n:f.n,d:MS&&MS.descOf?MS.descOf(f.id):f.d,a:CSGET()}),v=JSON.stringify(q.v||null),own=(g,k,t)=>(g.u||[]).includes(k)?'':t;
+  return SBF.find(({g})=>g.c===q.p&&g.n===(q.n||'')&&own(g,'notes',SSTX(g.d||'',140))===(q.d||'')&&own(g,'by',g.b||'')===(q.a||'')&&JSON.stringify(SSLOOK(g.w))===v)||null;};
+/* a place as it stands, but for the way it is looked at (turn, tilt, zoom; the form, unfolded or ridges, which a device without gpu drawing has to change) */
+const SBSTAND=c=>STAND(c,'upzv');
 
 /* ----- the kept pictures: the list's small ones, in the browser's own store, so the strip, the map and a mail have them with no connection */
 let SBDB=null,SBDBQ=null;
@@ -6602,7 +6621,7 @@ function SMADD(o){const t=Date.now();if(o.k){const i=SML.findIndex(m=>m.k===o.k)
   SMSV();SMDOT();if(SBP.up&&SBP.v==='mail')SBDRAW();return m;}
 const SMG=g=>({i:g.i,n:g.n,b:g.b||''});
 function SMNEWS(fresh,first){if(!fresh.length)return;const mine=[],rest=[];
-  for(const g of fresh){const k=SBKEY(g.c),d=k&&FD.find(f=>SBMINE(f)&&SBKEY(f.c)===k);(d?mine:rest).push(g);}
+  for(const g of fresh){const k=SBKEY(g.c),d=k&&FD.find(f=>SBMINE(f)&&SBKEY(f.c)===k);(d&&(!CSGET()||g.b===CSGET()||g.n===d.n)?mine:rest).push(g);}   // (r99: one place can hold finds of several explorers now)
   if(rest.length)SMADD({f:'bank',s:first?(rest.length===1?'1 community discovery':rest.length+' community discoveries'):(rest.length===1?'1 new community discovery':rest.length+' new community discoveries'),x:[],g:rest.slice(0,60).map(SMG),m:rest.length});
   for(const g of mine.slice(0,20))SMADD({k:'mine:'+g.i,f:'bank',s:g.n+' is in the SeedBank',x:['Added '+SBDAY(Date.parse(g.t))+'. Anyone who opens the SeedBank can visit it now.'],g:[SMG(g)],m:1});}
 function SMHELLO(){if(CTL.mh)return;CTL.mh=1;CTS();SMADD({k:'hello',f:'ferro',s:'Welcome to scale mail',x:['News from the SeedBank comes here: new community discoveries, and word when a find of yours is added.','A mail stays until you archive it.'],b:1});}
@@ -6620,13 +6639,13 @@ function SBSHUT(){if(!SBP.up)return;SBP.then='';if(SBL.sn!==SBL.up&&SBP.saw){SBL
 /* back, a step at a time: a mail to its box, a find to the list it was picked from, the steps to the find, then the page away */
 function SBBACK(){if(SBCAM.on){SBCAMX();return;}const v=SBP.v;
   if(v==='read'){SBP.v='mail';SBDRAW();}else if(v==='pick'){SBP.v='deck';SBDRAW();}
-  else if(v==='look'){SBD=null;if(SBP.from==='bank'){SBP.v='pick';SBDRAW();}else SBSHUT();}else if(v==='steps'){SBP.v='look';SBDRAW();}
+  else if(v==='look'){if(SBP.from==='bank'){SBD=null;SBP.v='pick';SBDRAW();}else SBOUT();}else if(v==='steps'){if(SBD&&SBD.out)SBOUT();else{SBP.v='look';SBDRAW();}}else if(v==='sent'||v==='dup')SBOUT();
   else SBSHUT();}
-function SBDRAW(){const v=SBP.v,sub=v==='read'||v==='pick'||v==='look'||v==='steps',shr=v==='pick'||v==='look'||v==='steps'||v==='sent',tab=v==='mail'||v==='read'?2:1;
+function SBDRAW(){const v=SBP.v,sub=v==='read'||v==='pick'||v==='look'||v==='steps'||v==='dup',shr=v==='pick'||v==='look'||v==='steps'||v==='sent'||v==='dup',tab=v==='mail'||v==='read'?2:1;
   $('bkb').hidden=!sub;$('bkt').hidden=shr;$('bks').hidden=!$('bkt').hidden;
   $('bkt1').classList.toggle('on',tab===1);$('bkt2').classList.toggle('on',tab===2);$('bkt1').setAttribute('aria-selected',String(tab===1));$('bkt2').setAttribute('aria-selected',String(tab===2));
   bkm.className='v-'+v;bkm.textContent='';bkm.scrollTop=0;
-  ({ask:SBASK,deck:SBDECK,mail:SBMAIL,read:SBREADM,pick:SBPICK,look:SBREV,steps:SBSTEPS,sent:SBSENT}[v]||SBASK)();SMDOT();}
+  ({ask:SBASK,deck:SBDECK,mail:SBMAIL,read:SBREADM,pick:SBPICK,look:SBREV,steps:SBSTEPS,sent:SBSENT,dup:SBDUP}[v]||SBASK)();SMDOT();}
 const SBSAY=(ic,h,p,keys)=>{const d=SBE('div','say');d.innerHTML=SV(ic);if(h)d.append(SBE('h2','',h));if(p)d.append(SBE('p','',p));if(keys&&keys.length){const k=SBE('div','ks');k.append(...keys);d.append(k);}bkm.append(d);return d;};
 /* before the first list: the question whether Ferro may go online for it, once; then what became of the fetch */
 function SBASK(){if(!CTL.net){SBSAY('sprout','Discoveries from other explorers','Flip through what others have found, visit each place, and share finds of your own. Ferro goes online only for this.',[SBK('go online',()=>{VBZ(6);const id=SBP.then;SBP.then='';SBNET(1);if(id)SBTOCAM(id);},'pri')]).querySelector('button').dataset.first='1';return;}
@@ -6638,7 +6657,7 @@ function SBASK(){if(!CTL.net){SBSAY('sprout','Discoveries from other explorers',
 function SBDECK(){SBP.saw=true;if(!SBF.length){SBSAY('sprout','No discoveries yet','',[SBK('share a find',()=>{VBZ(6);SBTOPICK();},'pri')]);return;}
   SBP.i=Math.max(0,Math.min(SBF.length-1,SBP.i));const dk=SBE('div','dk'),rl=SBE('div','rl');dk.id='bkd';rl.id='bkr';dk.setAttribute('role','list');dk.setAttribute('aria-label',SBF.length+' discoveries');
   SBF.forEach((f,i)=>{const c=SBE('article','bkc');c.setAttribute('role','listitem');c.dataset.i=i;c.setAttribute('aria-label',f.n);c.addEventListener('click',e=>{if(i!==SBP.i){e.preventDefault();e.stopPropagation();SBGO(i,1);}},true);dk.append(c);});
-  const ad=SBE('button','th ctl','+');ad.id='bkadd';ad.setAttribute('aria-label','share a find with the SeedBank');ad.append(SBE('span','','share'));ad.addEventListener('click',()=>{VBZ(6);SBTOPICK();});rl.append(ad);
+  const ad=SBE('button','th ctl shr','+');ad.id='bkadd';ad.setAttribute('aria-label','share a find with the SeedBank');ad.append(SBE('span','','share a find'));ad.addEventListener('click',()=>{VBZ(6);SBTOPICK();});rl.append(ad);
   SBF.forEach((f,i)=>{const b=SBTHUMB(SBE('button','th'+(f.th?'':' bare')),f);b.dataset.i=i;b.setAttribute('aria-label',f.n);b.append(SBE('span','',f.n));if(SBNEW(f))b.classList.add('nw');b.addEventListener('click',()=>{VBZ(5);SBGO(i,1);});rl.append(b);});
   bkm.append(dk,rl);let q=0;dk.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;const st=SBSTEP();if(st>0){const i=Math.max(0,Math.min(SBF.length-1,Math.round(dk.scrollLeft/st)));if(i!==SBP.i)SBAT(i);}});},{passive:true});
   SBAT(SBP.i);const st=SBSTEP();if(st>0)dk.scrollLeft=SBP.i*st;}
@@ -6695,15 +6714,28 @@ const SBCAM={on:false,id:'',mode:'',tk:0,ok:false};let SBD=null;   // SBD: what 
 function SBTOPICK(){SBP.v='pick';SBDRAW();}
 function SBPICK(){const L=FD.filter(SBMINE);if(!L.length){SBSAY('sprout','No finds of yours yet','Save a place as a find with + on the strip, then share it.',[SBK('back to the form',()=>{VBZ(6);SBSHUT();if(MS&&MS.up)MS.toggle();},'pri')]);return;}
   const g=SBE('div','pk');for(const f of L){const b=SBE('button','th'+(f.th?'':' bare'));b.type='button';if(SBPICOK(f.th))b.style.backgroundImage='url('+f.th+')';b.append(SBE('span','',f.n));b.dataset.id=f.id;b.setAttribute('aria-label','share '+f.n);b.addEventListener('click',()=>{VBZ(6);SBSHARE(f.id,'bank');});g.append(b);}bkm.append(g);}
-function SBSHARE(id,from){const f=FIND(id);if(!f||!SBMINE(f))return;const h=SBHAS(f.c);if(h){SBOPENP('bank',{id:h.id});toast('already in the SeedBank');return;}SBP.from=from||'';
+function SBSHARE(id,from){const f=FIND(id);if(!f)return;if(!SBMINE(f))return;const w=Object.assign(FWATCH(),f.w),h=SBSAME(f,f.c,w)||(f.sc?SBSAME(f,f.sc,w):null);if(h){SBD={id,dup:h.id};SBOPENP('dup',{from:from||''});return;}
+  SBP.from=from||'';
   if(!CTL.net){SBOPENP('ask');SBP.then=id;return;}   // (the same question as the page's own; the yes goes on to the camera)
   SBLOOK(3e5);SBTOCAM(id);}
+/* (r99, setz: 'at first I thought it would be in the share modal but it's not. Should be a share on SeedBank button') the find you stand at:
+   the strip's chosen one first, then any at this very place; o: one that is not yours to share (it came with Ferro, or another found it) */
+function SBAT0(){const c=GL&&GL.code?GL.code:enc(),k=SBSTAND(c),at=f=>!!f&&!!f.c&&SBSTAND(f.c)===k,q=FIND(FSEL),L=[...(at(q)?[q]:[]),...FD.filter(at)],m=L.find(SBMINE);if(m)return{m};
+  const b=SBF.find(at);if(b)return{b};const j=CLF.findIndex(x=>SBSTAND(x[1])===k);return{o:j>=0?FIND('c'+j):L[0]||null};}
+function SBHERE(){if(MS&&MS.up)MS.atHere();const w=SBAT0();AXCL();if(w.b){SBD={id:'',dup:w.b.id};SBOPENP('dup',{from:''});return;}if(w.o){const by=MS&&MS.whoOf?MS.whoOf(w.o.id)[0]:'';toast(by?'discovered by '+by:'this one came with Ferro');return;}
+  if(w.m){SBSHARE(w.m.id);return;}const f=SAVE(1);toast('saved in '+f.f);SBSHARE(f.id);}
+/* an exact repeat: that it is there already, and the way to it */
+function SBDUP(){const g=SBD&&FIND(SBD.dup);if(!g){SBSHUT();return;}SBSAY('sprout','Already on SeedBank',g.n+' was submitted successfully and added '+SBDAY(g.t)+'.',[SBK('done',()=>{VBZ(6);SBOUT();}),SBK('view it',()=>{VBZ(6);SBD=null;SBOPENP('bank',{id:g.id});},'pri','view '+g.n+' on SeedBank')]);}
+/* the share dialogue the device has (Android's, an iPhone's, Windows' own), with the find's name and its code. A browser without one has copy */
+function SSHAS(){return!!(window.FerroShell?typeof FerroShell.share==='function':navigator.share);}
+function SSHARE(o){const go=c=>{const t=(o.n?o.n+'\n':'')+c;if(window.FerroShell){if(!FerroShell.share(t,o.n||'a place in Ferro'))CPY(c,'code');return;}
+    try{navigator.share({text:t}).catch(e=>{if(!e||e.name!=='AbortError')CPY(c,'code');});}catch(_){CPY(c,'code');}},c=SSNOW(o);if(c)go(c);else SSENC(o).then(go,()=>{});}
 /* (r98, setz: 'when it got to the image step it wasn't entirely clear what I was supposed to do') the picture takes no step of its own now:
    Ferro goes to the find, takes its picture as it arrives, and the next thing on the screen is the find as it will be shared, its picture in
    place. The camera is what retake opens, and there it is a phone's own: a frame round what will be in the picture, a shutter, cancel. A drag
    turns the view and a pinch zooms, as they always do; the drag is look's while it lasts (steering would leave the place) and drift rests */
 function SBTOCAM(id,man){const f=FIND(id);if(!f){SBSHUT();return;}SBSHUT();if(PZ)DRX(1);AXCL();ACT(null);
-  if(MS&&MS.up){if(MS.sel&&MS.state.cho===id)MS.flyIn();else{MS.off();OPENF(id);}}else if(SBKEY(enc())!==SBKEY(f.c)||P.v!==0&&enc()!==f.c)OPENF(id);
+  if(MS&&MS.up){if(MS.sel&&MS.state.cho===id)MS.flyIn();else{MS.off();OPENF(id);}}else if(SBSTAND(enc())!==SBSTAND(f.c)||P.v!==0&&enc()!==f.c||f.w&&FWATCH().t!==(f.w.t?1:0))OPENF(id);   // (r99: the find as it was saved: with another fluid on, it is opened again)
   if(!SBCAM.on){SBCAM.mode=MODE;if(MODE!=='look')setMode('look',1);}SBCAM.on=true;SBCAM.id=id;SBCAM.ok=false;SBCAM.t0=performance.now();SBCAM.at=0;SBCAMAN(!!man);document.body.classList.add('cam');$('cam').hidden=false;SBCAMT();}
 function SBCAMAN(m){SBCAM.man=m;$('camb').disabled=true;$('camb').hidden=$('camf').hidden=!m;SBFRAME();}
 /* the frame: the very piece of the screen the picture keeps (SBCUT, which the picture is cut by) */
@@ -6715,7 +6747,10 @@ function SBCAMT(){clearTimeout(SBCAM.tk);if(!SBCAM.on)return;const ok=!GL&&!(MS&
   SBCAM.tk=setTimeout(SBCAMT,120);}
 function SBCAMOFF(){if(!SBCAM.on)return;SBCAM.on=false;clearTimeout(SBCAM.tk);document.body.classList.remove('cam');$('cam').hidden=true;if(SBCAM.mode&&SBCAM.mode!=='look')setMode('steer',1);SBCAM.mode='';IDLE();}
 /* cancel: from a retake back to the find with the picture it had; from the first, back to where share was pressed */
-function SBCAMX(){const b=SBP.from,re=SBCAM.man&&SBD&&SBD.id===SBCAM.id;SBCAMOFF();if(re){SBOPENP('look',{from:b});return;}SBD=null;if(b==='bank')SBTOPICK0();}
+function SBCAMX(){const b=SBP.from,re=SBCAM.man&&SBD&&SBD.id===SBCAM.id,id=SBCAM.id;SBCAMOFF();if(re){SBOPENP('look',{from:b});return;}SBD=null;if(b==='bank')SBTOPICK0();else if(b==='ms'&&MS&&MS.show)MS.show(id);}
+/* (r99, setz: 'once the user shares to SeedBank and returns to the app we are still on a dead end page and have to go back a few times')
+   one step out, to where share was pressed: the SeedBank page, the find's detail on the map, or the find itself */
+function SBOUT(){const b=SBP.from,id=SBD&&SBD.id;SBD=null;if(b==='bank')SBOPENP('bank');else{SBSHUT();if(b==='ms'&&id&&MS&&MS.show)MS.show(id);}}
 function SBTOPICK0(){SBOPENP('bank');SBTOPICK();}
 const SBCUT=(w,h)=>{const cx=w*(.5+VIEW.ox*.5),cy=h*(.5-VIEW.oy*.5);let a=2*Math.min(cx,w-cx),b=2*Math.min(cy,h-cy);if(!(a>8&&b>8))return[w/2,h/2,w,h];if(b>a*2)b=a*2;if(a>b*2)a=b*2;return[cx,cy,a,b];};
 /* the picture: the form as sharp as this screen shows it when it stands still, and cut so the form is in the middle, with nothing of the page in it */
@@ -6747,14 +6782,16 @@ function SBREV(){const d=SBD,f=d&&FIND(d.id);if(!f){SBP.v='deck';SBDRAW();return
    the code in its address, and the steps after that are on the page SBSTEPS. Returns the page to show next; a refusal is thrown with the
    words to show (say) */
 const SBNO=t=>Object.assign(new Error(t),{say:t});
-async function SBHAND(){const d=SBD,f=FIND(d.id),code=await SSENC({c:d.c,w:d.w,n:f.n,d:MS&&MS.descOf?MS.descOf(f.id):f.d,a:CSGET()}),file=(f.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'ferro-find')+'.jpg';d.code=code;
+async function SBHAND(){const d=SBD,f=FIND(d.id),h=SBSAME(f,d.c,d.w);if(h){d.dup=h.id;return'dup';}
+  if(d.c!==f.c)f.sc=d.c;else delete f.sc;FSV();   // (the coordinates it is shared with, where the picture turned the view)
+  const code=await SSENC({c:d.c,w:d.w,n:f.n,d:MS&&MS.descOf?MS.descOf(f.id):f.d,a:CSGET()}),file=(f.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'ferro-find')+'.jpg';d.code=code;
   if(SBL.rec&&CTL.net){const s=atob(d.p.u.split(',')[1]),b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);let r,j=null;const ac=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort();},6e4);
     try{r=await fetch(SBL.rec,{method:'POST',body:new Blob([b],{type:'image/jpeg'}),headers:{'X-Find-Code':code,'Content-Type':'image/jpeg'},credentials:'omit',referrerPolicy:'no-referrer',signal:ac?ac.signal:undefined});}catch(_){throw SBNO('no answer came: try again');}finally{clearTimeout(tm);}
     try{j=await r.json();}catch(_){}
     if(!r.ok||!j||!j.ok)throw SBNO(SSTX(j&&j.error,160)||'the SeedBank did not take it: try again later');
     SMADD({k:'sent:'+f.id,f:'ferro',s:f.n+' is sent to the SeedBank',x:['It waits for approval. When it is added, a mail comes here.'],r:1});return'sent';}
   d.file=file;d.url=(SBADR(SBL.sub)||SBURL+'submit.html')+'?code='+code;if(d.kept!==d.p.u+file){d.saved=SBKPIC(file,d.p.u);d.kept=d.p.u+file;}return'steps';}
-function SBSENT(){const f=SBD&&FIND(SBD.id);SBSAY('sprout',(f?f.n:'Your find')+' is sent','It shows in the SeedBank once it is approved, and a mail comes to scale mail.',[SBK('done',()=>{VBZ(6);SBD=null;if(SBP.from==='bank')SBOPENP('bank');else SBSHUT();},'pri')]);}
+function SBSENT(){const f=SBD&&FIND(SBD.id);SBSAY('sprout',(f?f.n:'Your find')+' is sent','It shows in the SeedBank once it is approved, and a mail comes to scale mail.',[SBK('done',()=>{VBZ(6);SBOUT();},'pri')]);}
 function SBKPIC(file,u){try{if(window.FerroShell&&typeof FerroShell.picture==='function')return FerroShell.picture(file,u)?'album':'';const t=atob(u.split(',')[1]),b=new Uint8Array(t.length);for(let i=0;i<b.length;i++)b[i]=t.charCodeAt(i);const l=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));   /* (r98: as a file in hand; a browser may refuse an address as long as a picture) */
   const a=document.createElement('a');a.href=l;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(l),6e4);return'download';}catch(_){return'';}}
 function SBWEB(u){if(!SBADR(u))return;try{if(window.FerroShell&&typeof FerroShell.open==='function'){if(!FerroShell.open(u))toast('no browser opened');return;}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();}catch(_){toast('no browser opened');}}
@@ -6763,8 +6800,8 @@ function SBSTEPS(){const d=SBD,f=d&&FIND(d.id);if(!f||!d.url){SBP.v='look';SBDRA
   const at=SBE('div','gh');at.setAttribute('aria-hidden','true');const ad=SBE('div','ad');ad.innerHTML=SV('clip');ad.append(say('','add files'));at.append(say('gl','Screenshots'),SBE('i'),ad);
   const pic=SBE('div','fr');pic.append(im(),say('',d.saved==='album'?'in your photos, the newest':d.saved==='download'?(IOS?'in Files, in Downloads':'in Downloads')+'\n'+d.file:'not saved: take a screenshot of it'));
   li('Continue to screenshots');li('Sign in to GitHub');li((matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' add files',at);li('Choose this picture',pic);li('Submit');
-  const go=SBK('open the form',()=>{VBZ(6);SBWEB(d.url);SMADD({k:'sent:'+f.id,f:'ferro',s:f.n+': on its way to the SeedBank',x:['The form opened in your browser. Once it is submitted and approved, '+f.n+' shows in the SeedBank and a mail comes here.'],g:[],u:d.url,r:1});},'pri wide');
-  w.append(ol,go);bkm.append(w);}
+  const go=SBK(d.out?'open the form again':'open the form',()=>{VBZ(6);SBWEB(d.url);d.out=1;SBDRAW();SMADD({k:'sent:'+f.id,f:'ferro',s:f.n+': on its way to the SeedBank',x:['The form opened in your browser. Once it is submitted and approved, '+f.n+' shows in the SeedBank and a mail comes here.'],g:[],u:d.url,r:1});},d.out?'wide':'pri wide');
+  if(d.out)w.append(ol,SBK('done',()=>{VBZ(6);SBOUT();},'pri wide'),go);else w.append(ol,go);bkm.append(w);}
 /* a keyboard over the page: the page's own room ends where the keyboard begins, and the box typed in is kept in view */
 function SBKB(){const vv=window.visualViewport,a=document.activeElement,k=SBP.up&&vv&&vv.height<innerHeight-80?Math.round(innerHeight-vv.height-vv.offsetTop):0;bank.style.paddingBottom=k?k+'px':'';if(k&&a&&bkm.contains(a)&&a.scrollIntoView)try{a.scrollIntoView({block:'center'});}catch(_){}}
 if(window.visualViewport)visualViewport.addEventListener('resize',SBKB);
