@@ -4,9 +4,34 @@
  "site": "https://setzstone.github.io/SeedBank/",
  "submit": "https://setzstone.github.io/SeedBank/submit.html",
  "receive": "",
- "updated": "2026-12-25T23:29:34Z",
- "count": 4,
+ "updated": "2026-12-26T00:16:48Z",
+ "count": 5,
  "grains": [
+  {
+   "id": "SS-UQ0Y39",
+   "slug": "rainbow-bubble",
+   "name": "Rainbow Bubble",
+   "by": "setz",
+   "notes": "",
+   "tags": [],
+   "planted": "2026-12-26T00:16:48Z",
+   "p": "S-930g10970l850q568n410h398a59f197b-1710x-1070r45t640e928k930I65y18s200o35d100C146H39E29T295V-73M-23O-11R-220J10K44L45W683D4034Y5A0B1Q97P83X8U0j100i0F4G50u12p-488z2253v0w2N32Z82602",
+   "v": {
+    "t": 1,
+    "s": 1,
+    "b": 0
+   },
+   "code": "SSF1:HcTHTsNQEAXQX0Gz9pPulFd3hN5J6OxsYSAQOQGnQKL8OxJncTY0o0I3LiveGDlikjy-fEidMd41p9rnV86xcRwZP44R8W1-HgxtlvSZFSfB_3LqBZiqf2Fgjy0caz6QfCvZ37uoF070yjGPnAhOGWdm5-YfQtJ9g9qT38WAhzleJ31Md_hgYIxDO_JYsMycpbQW8brESi5VnpMECFW0pLKhORWuqP-_oYJtRR0VGtXjrpmudgaLppm0VFFNhfp2vqbtHw",
+   "picture": {
+    "square": "https://setzstone.github.io/SeedBank/img/rainbow-bubble.sq.jpg",
+    "hero": "https://setzstone.github.io/SeedBank/img/rainbow-bubble.jpg",
+    "full": "https://setzstone.github.io/SeedBank/img/rainbow-bubble.full.jpg",
+    "width": 1080,
+    "height": 2160
+   },
+   "page": "https://setzstone.github.io/SeedBank/?g=rainbow-bubble",
+   "submittedBy": "setzstone"
+  },
   {
    "id": "SS-SUF9CY",
    "slug": "mine",
